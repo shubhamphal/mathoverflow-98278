@@ -1,0 +1,1356 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\textwidth}{6.1in}
+\setlength{\textheight}{8.6in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\evensidemargin}{0.2in}
+\setlength{\topmargin}{0.0in}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{\detokenize{#1}}}
+
+\title[Small Parallelograms from Different Plane Lattices]{Small Parallelograms with Sides from Different Plane Lattices and Multi-User Lattice Block Determinants}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11H06, 11J25; Secondary 52C05, 94B60.}
+\keywords{Geometry of numbers, plane lattices, Minkowski convex body theorem, Hermite constant, Diophantine approximation, Baire category, real quadratic fields, multiple-access channel lattice codes, non-vanishing determinant, prime-matrix cascade}
+
+\begin{document}
+
+\begin{abstract}
+We resolve in the negative MathOverflow Question~98278, posed by Jyrki Lahtonen (May 2012, edited
+February 2018), on the smallest parallelogram areas spanned by bounded nonzero vectors from two
+unit-covolume plane lattices. For two full-rank lattices $\Lambda_1 = B_1(\mathbb{Z}^2)$ and
+$\Lambda_2 = B_2(\mathbb{Z}^2)$ in $\mathbb{R}^2$ with $|\det B_1| = |\det B_2| = 1$ and radii
+$N_1, N_2 > 0$, let $D_{B_1, B_2}(N_1, N_2)$ denote the infimum of
+$|v_{1, 0} v_{2, 1} - v_{1, 1} v_{2, 0}|$ over nonzero vectors
+$v_i \in \Lambda_i \cap \overline{B}(0, N_i)$. Whereas Minkowski's convex body theorem guarantees
+$D_{B_1, B_2}(N_1, N_2) = O(\max(N_1, N_2)^{-1}) = O((N_1 + N_2)^{-1})$ and generic or algebraic
+lattice pairs decay at the inverse-product scale $(N_1 N_2)^{-1}$, we prove that no positive rate
+function $f : \mathbb{R}^2 \to \mathbb{R}$ with $\lim_{N \to \infty} N f(N, N) = 0$ satisfies
+$D_{B_1, B_2}(N_1, N_2) \le K_{B_1, B_2} f(N_1, N_2)$ eventually for all unit-covolume pairs
+$(B_1, B_2)$. More generally, a positive function $f$ on $(0, \infty)^2$ is a universal two-lattice
+upper bound if and only if $\max(N_1, N_2) f(N_1, N_2) \ge c$ (equivalently
+$(N_1 + N_2) f(N_1, N_2) \ge c'$) for some $c > 0$ and all sufficiently large $N_1, N_2$; in
+particular, $N_1^{-\alpha} N_2^{-\beta}$ is universal if and only if $\alpha \le 1$, $\beta \le 1$,
+and $\alpha + \beta \le 1$. Quantitatively, we prove the uniform inscribed-rectangle Minkowski
+bound $D_{B_1, B_2}(N_1, N_2) \le (4/3)^{1/4} h_*(\max(N_1, N_2)) \le (4/3)^{1/4}
+(\max(N_1, N_2)^2 - 1)^{-1/2}$ for all $N_1, N_2 \ge \sqrt{2}$, establishing the sharp universal
+supremum constant $(4/3)^{1/4} = \gamma_2^{1/2}$ via Eisenstein-prime rotations of the hexagonal
+lattice and the sharp constant $1$ on rotations of $\mathbb{Z}^2$ via Gaussian primes.
+Topologically, for every gauge $g(N) \to 0$ and every positive function $\Psi$, a residual subset
+of $\mathrm{SL}(2, \mathbb{R})$ gives pairs $(\mathbb{Z}^2, A(\mathbb{Z}^2))$ with non-vanishing
+areas on all nonzero vectors, infinitely many scales with $D(N_j, N_j) > g(N_j) / N_j$, infinitely
+many scales with $0 < D(N'_j, N'_j) < \Psi(N'_j)$, and logarithmic decay exponents with
+$\liminf = 1$ and $\limsup = +\infty$. By contrast, a hyperbolic $\mathbb{Q}(\sqrt{5})$ family
+obeys $D(N_1, N_2) \ge (5 m^2 N_1 N_2)^{-1}$ across all scales and
+$(5 q^4 N^2)^{-1} \le D(N, N) \le 8 q^5 N^{-2}$ for all $N \ge 2$ when $m = q^2 \ge 4$, while
+Lebesgue-almost-every planar rotation obeys
+$D(N_1, N_2) \ge c(\theta) (N_1 N_2 (\log N_1 \log N_2)^{1 + \varepsilon})^{-1}$ for all
+$N_1, N_2 \ge 2$. Finally, for $U$ unit-covolume lattices in $\mathbb{R}^U$ ($U \ge 2$), we prove
+an explicit lattice-independent flag-iterated Minkowski upper bound with constant
+$C_U = \sqrt{U!}\, U^{\gamma_U / 2}$ and diagonal exponent
+$-\gamma_U = -\sum_{m=1}^{U-1} (U - m) / m$ (with strict phase transition $\gamma_2 = 1$ versus
+$\gamma_U > U - 1$ for all $U \ge 3$), paired with an all-dimension backward-Babai
+Vandermonde--Lagrange prime-cascade construction of global non-vanishing determinant lattice tuples
+violating $o(N^{-(U - 1)^2})$ for every $U \ge 2$. All results and proofs have been formalized and
+mechanically verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and statement of main results}\label{sec:intro}
+
+\subsection{Origin of the problem and coding-theoretic motivation}\label{subsec:origin}
+
+On May 29, 2012 (2012-05-29 13:40:42Z; last edited 2018-02-26 05:59:24Z), Jyrki Lahtonen posed
+MathOverflow Question~98278 \cite{Lah12}, concerning the minimum Euclidean area of a parallelogram
+whose two sides are selected from two distinct full-rank plane lattices
+$\Lambda_1, \Lambda_2 \subset \mathbb{R}^2$. After unimodular rescaling, assume that
+$\Lambda_1 = B_1(\mathbb{Z}^2)$ and $\Lambda_2 = B_2(\mathbb{Z}^2)$ (\leandecl{PlaneLattice},
+\leandecl{latticePoints}) have unit covolume, meaning $|\det B_1| = |\det B_2| = 1$
+(\leandecl{IsUnitCovolume}). For positive truncation radii $N_1, N_2 > 0$, define the two-lattice
+minimum parallelogram area (\leandecl{minParallelogramArea})
+\begin{equation}\label{eq:D-def}
+D_{B_1, B_2}(N_1, N_2) = \inf\bigl\{\, |\det(v_1, v_2)| :
+  v_1 \in \Lambda_1 \setminus \{0\},\; v_2 \in \Lambda_2 \setminus \{0\},\;
+  \|v_1\|_2 \le N_1,\; \|v_2\|_2 \le N_2 \,\bigr\},
+\end{equation}
+where $\det(u, v) = u_0 v_1 - u_1 v_0$ ($|\det(u, v)|$ is \leandecl{parallelogramArea}) and
+$\|v\|_2 = (v_0^2 + v_1^2)^{1/2}$ (\leandecl{euclidNormSq}, \leandecl{inDisk}). Whenever
+$N_1 \ge l_1(B_1)$ and $N_2 \ge l_1(B_2)$, where
+$l_1(B) = \min\{\|v\|_2 : v \in B(\mathbb{Z}^2) \setminus \{0\}\}$ is the first successive minimum
+(\leandecl{shortestVector}), the discrete sets $\Lambda_i \cap \overline{B}(0, N_i)$ are finite and
+contain nonzero vectors, so the infimum in \eqref{eq:D-def} is an attained minimum.
+
+When one fixes a single short vector $v_2 \in \Lambda_2 \setminus \{0\}$ and lets only $N_1$ grow,
+a classical one-variable pigeonhole or Minkowski strip argument produces a nonzero vector
+$v_1 \in \Lambda_1 \cap \overline{B}(0, N_1)$ at perpendicular distance $O(N_1^{-1})$ from the line
+$\mathbb{R} v_2$, giving $D_{B_1, B_2}(N_1, N_2) \le K / N_1$; exchanging the two lattices gives
+\[
+D_{B_1, B_2}(N_1, N_2) \le \frac{K}{\max(N_1, N_2)} \le \frac{2 K}{N_1 + N_2}
+\]
+for all sufficiently large $N_1, N_2$, and hence $D_{B_1, B_2}(N, N) \le K' / N$ along the diagonal
+$N_1 = N_2 = N$. This one-variable bound ignores the freedom to vary $v_2$ among the
+$\Theta(N_2^2)$ nonzero points of $\Lambda_2 \cap \overline{B}(0, N_2)$: heuristic area counting
+places $\Theta(N_1^2 N_2^2)$ signed determinants inside $[-N_1 N_2, N_1 N_2]$, suggesting a typical
+minimum area of order $(N_1 N_2)^{-1}$ (or $N^{-2}$ along the diagonal), and Lahtonen observed in
+\cite{Lah12} that pairs built from algebraic number fields cannot decay much slower than
+$(N_1 N_2)^{-1}$. Against this background, Jyrki Lahtonen asked in \cite{Lah12} whether there
+exists a positive function $f(N_1, N_2)$ decaying strictly faster than $(N_1 + N_2)^{-1}$ along
+$N_1 = N_2 = N$ (equivalently $\lim_{N \to \infty} N f(N, N) = 0$) such that every pair of
+unit-covolume plane lattices satisfies
+$D_{B_1, B_2}(N_1, N_2) \le K_{\Lambda_1, \Lambda_2} f(N_1, N_2)$ for some constant
+$K_{\Lambda_1, \Lambda_2} > 0$ and all sufficiently large $N_1, N_2$.
+
+Four contemporaneous comments on \cite{Lah12} sharpened the scope of the problem while leaving it
+open: on May 30, 2012 (2012-05-30 00:03:12Z and 2012-05-30 00:10:04Z), JHM asked for clarification
+of the one-variable pigeonhole projection argument and the lattice dependence of $K$, and on
+2012-05-30 07:13:13Z and 2012-05-30 08:09:28Z, Jyrki Lahtonen supplied a geometric diagram of the
+strip bound, contrasted lattice-dependent constants $K_{\Lambda_1, \Lambda_2}$ with uniform
+lattice-independent constants for unit-covolume plane lattices, and highlighted the
+higher-dimensional generalization to several lattices in higher-dimensional Euclidean spaces.
+
+The problem arises directly in the design and diversity-multiplexing tradeoff (DMT) analysis of
+multiple-input multiple-output multiple-access channel (MIMO-MAC) lattice space-time codes. After
+the foundational single-user DMT theorem of Zheng and Tse \cite{ZT03}, its multiple-access
+extension by Tse, Viswanath, and Zheng \cite{TVZ04}, cyclic-division-algebra non-vanishing
+determinant (NVD) constructions in single-user coding \cite{OBV07}, and distributed MIMO-MAC code
+designs of Badr and Belfiore \cite{BB08}, Lu, Lahtonen, Vehkalahti, and Hollanti \cite{LLVH10}
+showed that strict global lower bounds on joint block determinants are impossible once two
+independent lattice constellations grow simultaneously. In the companion work \cite{LVLHV10},
+Lahtonen, Vehkalahti, Lu, Hollanti, and Viterbo initiated the quantitative theory of determinant
+decay for multi-user algebraic lattice codes, recording the one-variable $O(N^{-1})$ pigeonhole
+ceiling and studying algebraic families whose diagonal decay exponent approaches the inverse-square
+value $\delta = 2$. Subsequently, Ernvall \cite{Ern12} and Ernvall, Lahtonen, Lu, and Vehkalahti
+\cite{ELLV15} proved a generalized multi-user pigeonhole upper bound in the complex MIMO-MAC
+setting: for $U$ full-rank lattices with ordered truncation radii
+$N_1 \ge N_2 \ge \dots \ge N_U$, the minimum nonzero $U$-user block determinant is at most
+$K(\mathbf{L}) \prod_{m=1}^{U-1} N_m^{-(U - m) / m}$ for a basis-dependent constant
+$K(\mathbf{L})$, while Ernvall and Vehkalahti \cite{EV12} (see also \cite{ELLV15}) constructed
+algebraic number-field MIMO-MAC lattice tuples with global NVD and block-determinant lower bound
+$\Omega(N^{-U(U - 1)})$. At $U = 2$, however, the generalized pigeonhole exponent
+$\gamma_2 = \sum_{m=1}^1 (2 - m) / m = 1$ collapses to the elementary one-variable bound
+$O(N_1^{-1})$, leaving open whether two-user unit-covolume lattices admit any universal
+sub-pigeonhole decay $o(N^{-1})$, whereas for $U \ge 3$ a wide gap separates the upper exponent
+$-\gamma_U = -(U H_{U - 1} - (U - 1))$ from the algebraic lower exponent $-U(U - 1)$. Classical
+geometry of numbers \cite{Cas59} and Diophantine approximation \cite{Sch91} furnish Minkowski's
+convex body theorem and Khintchine-type metric theory, without resolving the simultaneous
+two-lattice determinant obstruction.
+
+\subsection{Summary of main results}\label{subsec:results}
+
+We give a complete negative solution of MathOverflow Question~98278 together with a six-part
+structural theory covering the exact rate criterion, sharp lattice-independent constants, the
+topological versus metric dichotomy, explicit real-quadratic inverse-square pairs, and the
+all-dimension $U$-user block-determinant hierarchy for every $U \ge 2$. The exact mapping from the
+results below to exported declarations in \texttt{Mathoverflow98278.lean} is given in
+Table~\ref{tab:thms}.
+
+\begin{theorem}[Negative resolution of Question~98278 and exact rate
+characterization]\label{thm:main}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{(Negative resolution.)} There does not exist a function
+  $f : \mathbb{R} \to \mathbb{R} \to \mathbb{R}$ that is strictly positive on $(0, \infty)^2$,
+  satisfies $\lim_{N \to \infty} N f(N, N) = 0$, and has the property that for every pair of
+  unit-covolume plane lattices $B_1, B_2$ there exist $K > 0$ and $N_0 > 0$ with
+  $D_{B_1, B_2}(N_1, N_2) \le K f(N_1, N_2)$ for all $N_1, N_2 \ge N_0$. In fact, for every gauge
+  $g : \mathbb{R} \to \mathbb{R}$ with $\lim_{N \to \infty} g(N) = 0$, every integer matrix
+  $B_0 \in M_2(\mathbb{Z})$ with $\det B_0 = \Delta_0 \ge 1$, and every $\varepsilon_0 > 0$, there
+  exist $A \in \mathrm{SL}(2, \mathbb{R})$ with
+  $\max_{i, j} |(A - \Delta_0^{-1/2} B_0)_{i, j}| \le \varepsilon_0$ and a sequence
+  $(N_j)_{j \ge 0}$ with $N_j \ge \sqrt{2}$ and $N_{j+1} \ge N_j + 1$ such that
+  $|\det(u, v)| > 0$ for all nonzero $u \in \mathbb{Z}^2$ and $v \in A(\mathbb{Z}^2)$ (global NVD)
+  and
+  \[
+  D_{\mathbb{Z}^2, A}(N_j, N_j) > \frac{g(N_j)}{N_j} \qquad \text{for every } j \ge 0.
+  \]
+\item \emph{(Exact bidirectional criterion.)} Call $f : \mathbb{R} \to \mathbb{R} \to \mathbb{R}$ a
+  \emph{universal two-lattice upper bound} (\leandecl{IsUniversalUpperBound}) if for all
+  unit-covolume plane lattices $B_1, B_2$ there exist $K, N_0 > 0$ with
+  $D_{B_1, B_2}(N_1, N_2) \le K f(N_1, N_2)$ whenever $N_1, N_2 \ge N_0$. For any $f$ strictly
+  positive on $(0, \infty)^2$, the following three conditions are equivalent:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+  \item $f$ is a universal two-lattice upper bound;
+  \item there exist $c > 0$ and $N_0 > 0$ such that $\max(N_1, N_2) f(N_1, N_2) \ge c$ for all
+    $N_1, N_2 \ge N_0$;
+  \item there exist $c' > 0$ and $N_0 > 0$ such that $(N_1 + N_2) f(N_1, N_2) \ge c'$ for all
+    $N_1, N_2 \ge N_0$.
+  \end{enumerate}
+  Since $\max(N_1, N_2) \le N_1 + N_2 \le 2 \max(N_1, N_2)$ on $(0, \infty)^2$, this matches
+  Lahtonen's $(N_1 + N_2)^{-1}$ normalization without loss.
+\item \emph{(Power-law polytope and off-diagonal rigidity.)} For all $\alpha, \beta \in \mathbb{R}$,
+  the monomial rate $f(N_1, N_2) = N_1^{-\alpha} N_2^{-\beta}$ is a universal two-lattice upper
+  bound if and only if $\alpha \le 1$, $\beta \le 1$, and $\alpha + \beta \le 1$. Moreover, no
+  off-diagonal refinement $f(N_1, N_2) = (\max(N_1, N_2)\, \omega(\min(N_1, N_2)))^{-1}$ with
+  $\omega > 0$ on $(0, \infty)$ and $\lim_{t \to \infty} \omega(t) = +\infty$ is universal, whereas
+  both $\max(N_1, N_2)^{-1}$ and $(N_1 + N_2)^{-1}$ are universal.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp lattice-independent Hermite and Gaussian constants]\label{thm:constants}
+Define Hermite's planar root constant $\gamma_2^{1/2} = (4/3)^{1/4} \approx 1.074570$
+(\leandecl{hermiteConst2}) and the optimal inscribed half-height (\leandecl{inscribedHeight})
+\[
+h_*(N) = \sqrt{\frac{2}{N^2 + \sqrt{N^4 - 4}}} \qquad (N \ge \sqrt{2}),
+\]
+which satisfies $\lim_{N \to \infty} N h_*(N) = 1$ and $h_*(N) \le (N^2 - 1)^{-1/2}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item For all unit-covolume plane lattices $B_1, B_2$ and all $N_1, N_2 \ge \sqrt{2}$, setting
+  $M = \max(N_1, N_2)$,
+  \begin{align*}
+  D_{B_1, B_2}(N_1, N_2)
+    &\le \min\bigl(l_1(B_2) h_*(N_1),\; l_1(B_1) h_*(N_2)\bigr) \\
+    &\le \Bigl(\frac{4}{3}\Bigr)^{1/4} h_*(M)
+     \le \frac{(4/3)^{1/4}}{\sqrt{M^2 - 1}},
+  \end{align*}
+  answering the two-dimensional lattice-independent constant question in Lahtonen's fourth comment
+  on \cite{Lah12} in sharp explicit form.
+\item For every prime $p = a^2 + a b + b^2$ with $a, b \ge 1$ (including infinitely many primes),
+  the unit-covolume hexagonal lattice $A_2^{\mathrm{unit}}$ (\leandecl{hexLattice}) and its
+  congruent rotation $R(\theta_p) A_2^{\mathrm{unit}}$ (\leandecl{rotMatrix}) with
+  $\cos \theta_p = (a + b/2) / \sqrt{p}$ and $\sin \theta_p = (b \sqrt{3}/2) / \sqrt{p}$ satisfy
+  $D(N, N) \ge 1 / \sqrt{p}$ for all $N \in [(4/3)^{1/4},\, (4/3)^{1/4} \sqrt{p})$, with exact
+  equality $D(N, N) = 1 / \sqrt{p}$ whenever
+  $\max(\sqrt{2}, \sqrt{p / (2 \sqrt{3}) + 1}) < N < (4/3)^{1/4} \sqrt{p}$ (nonempty for every such
+  prime $p \ge 5$). Letting $N \uparrow (4/3)^{1/4} \sqrt{p}$ as $p \to \infty$ proves that
+  $(4/3)^{1/4}$ is the exact asymptotic supremum of $N \cdot D_{B_1, B_2}(N, N)$ over all
+  unit-covolume pairs $(B_1, B_2)$.
+\item Restricted to rotated square-lattice pairs $(\mathbb{Z}^2, R(\theta)(\mathbb{Z}^2))$
+  (\leandecl{stdLattice}), every $\theta \in \mathbb{R}$ and $N \ge \sqrt{2}$ satisfy
+  $D_{\mathbb{Z}^2, R(\theta)}(N, N) \le h_*(N) \le (N^2 - 1)^{-1/2}$, while for every Gaussian
+  prime $p = a^2 + b^2$ ($a, b \ge 1$) the rotation with $\cos \theta_p = a / \sqrt{p}$ and
+  $\sin \theta_p = b / \sqrt{p}$ satisfies $D_{\mathbb{Z}^2, R(\theta_p)}(N, N) \ge 1 / \sqrt{p}$
+  on $[1, \sqrt{p})$, with exact equality for all $N$ satisfying
+  $\max(\sqrt{2}, \sqrt{p/4 + 1}) < N < \sqrt{p}$ (nonempty for all such primes $p \ge 5$), proving
+  that the exact asymptotic supremum constant on rotated square lattices is $1 < (4/3)^{1/4}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Baire-residual giant oscillation in
+$\mathrm{SL}(2, \mathbb{R})$]\label{thm:baire}
+Endow $\mathrm{SL}(2, \mathbb{R}) = \{A \in M_2(\mathbb{R}) : \det A = 1\}$ (\leandecl{SL2Set})
+with its subspace topology from $M_2(\mathbb{R}) \cong \mathbb{R}^4$. For every gauge
+$g : \mathbb{R} \to \mathbb{R}$ with $\lim_{N \to \infty} g(N) = 0$ and every function
+$\Psi : \mathbb{R} \to \mathbb{R}$ strictly positive on $(0, \infty)$, the subset of
+$A \in \mathrm{SL}(2, \mathbb{R})$ such that $(\mathbb{Z}^2, A(\mathbb{Z}^2))$ simultaneously
+satisfies
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt]
+\item global NVD ($|\det(u, v)| > 0$ for all nonzero $u \in \mathbb{Z}^2$ and
+  $v \in A(\mathbb{Z}^2)$),
+\item sub-pigeonhole obstruction $D_{\mathbb{Z}^2, A}(N_j, N_j) > g(N_j) / N_j$ along a sequence
+  $N_j \ge \sqrt{2}$ with $N_{j+1} \ge N_j + 1$,
+\item arbitrarily rapid collapse $0 < D_{\mathbb{Z}^2, A}(N'_j, N'_j) < \Psi(N'_j)$ along a
+  sequence $N'_j \ge \sqrt{2}$ with $N'_{j+1} \ge N'_j + 1$, and
+\item maximal logarithmic-exponent oscillation
+  \[
+  \liminf_{N \to \infty} \frac{-\log D_{\mathbb{Z}^2, A}(N, N)}{\log N} = 1, \qquad
+  \limsup_{N \to \infty} \frac{-\log D_{\mathbb{Z}^2, A}(N, N)}{\log N} = +\infty,
+  \]
+\end{enumerate}
+is residual (contains a dense $G_\delta$ set) and dense in $\mathrm{SL}(2, \mathbb{R})$.
+\end{theorem}
+
+\begin{theorem}[Real-quadratic inverse-square family and almost-everywhere rotation
+law]\label{thm:quadratic-ae}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item Let $\varphi = (1 + \sqrt{5}) / 2$ and $\psi = (1 - \sqrt{5}) / 2$, let
+  $B_{\mathrm{gold}} = 5^{-1/4} \bigl(\begin{smallmatrix} 1 & \varphi \\ 1 & \psi
+  \end{smallmatrix}\bigr)$ be the unit-covolume Minkowski embedding of $\mathbb{Z}[\varphi]$
+  (\leandecl{goldenBaseLattice}), and for each integer $m \ge 2$ define
+  $B_{\mathrm{gold}}^{(m)} = \mathrm{diag}(\sqrt{m}, 1 / \sqrt{m}) B_{\mathrm{gold}}$
+  (\leandecl{goldenTwistLattice}). Both lattices have unit covolume, have non-vanishing
+  parallelogram areas on all nonzero vector pairs, and satisfy
+  \[
+  D_{B_{\mathrm{gold}}, B_{\mathrm{gold}}^{(m)}}(N_1, N_2) \ge \frac{1}{5 m^2 N_1 N_2}
+  \]
+  for all $N_1 \ge l_1(B_{\mathrm{gold}})$ and $N_2 \ge l_1(B_{\mathrm{gold}}^{(m)})$. When
+  $m = q^2$ is a square with $q \ge 2$, a unit-cancellation sequence yields the two-sided
+  all-scale inverse-square law
+  \[
+  \frac{1}{5 q^4 N^2}
+    \le D_{B_{\mathrm{gold}}, B_{\mathrm{gold}}^{(q^2)}}(N, N)
+    \le \frac{8 q^5}{N^2}
+  \qquad \text{for every real } N \ge 2,
+  \]
+  and hence $\lim_{N \to \infty} (-\log D(N, N) / \log N) = 2$, realizing at all real scales
+  $N \ge 2$ the inverse-square exponent $\delta = 2$ studied for two-user algebraic MIMO-MAC codes
+  in \cite{LVLHV10}.
+\item For every $\varepsilon > 0$ and Lebesgue-almost-every angle $\theta \in \mathbb{R}$, the pair
+  $(\mathbb{Z}^2, R(\theta)(\mathbb{Z}^2))$ satisfies global NVD and admits $c(\theta) > 0$ such
+  that
+  \[
+  D_{\mathbb{Z}^2, R(\theta)}(N_1, N_2)
+    \ge \frac{c(\theta)}{N_1 N_2 (\log N_1 \cdot \log N_2)^{1 + \varepsilon}}
+  \qquad \text{for all } N_1, N_2 \ge 2.
+  \]
+  Consequently, for Lebesgue-almost-every angle $\theta \in \mathbb{R}$ one has the upper bound
+  \[
+  \limsup_{N \to \infty} \frac{-\log D_{\mathbb{Z}^2, R(\theta)}(N, N)}{\log N} \le 2,
+  \]
+  contrasting sharply with the Baire-generic divergence $\limsup = +\infty$ of
+  Theorem~\ref{thm:baire}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Multi-user $U$-lattice block determinants: lattice-independent flag-Minkowski
+refinement, phase transition, and all-dimension prime-cascade lower bound]\label{thm:multiuser}
+For an integer $U \ge 2$, unit-covolume bases $B_0, \dots, B_{U-1} \in M_U(\mathbb{R})$
+(\leandecl{LatticeBasis}), and radii $N = (N_0, \dots, N_{U-1})$ (\leandecl{inBall}), define
+(\leandecl{minBlockDet})
+\[
+D_{B_0, \dots, B_{U-1}}(N_0, \dots, N_{U-1})
+  = \inf\bigl\{\, |\det[v_0, \dots, v_{U-1}]| :
+    0 \neq v_s \in B_s(\mathbb{Z}^U),\; \|v_s\|_2 \le N_s \,\bigr\},
+\]
+together with (\leandecl{flagExponent}, \leandecl{flagConst})
+\[
+\gamma_U = \sum_{m=1}^{U-1} \frac{U - m}{m} = U H_{U - 1} - (U - 1), \qquad
+C_U = \sqrt{U!}\, U^{\gamma_U / 2}.
+\]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{(Explicit lattice-independent refinement of Ernvall \cite{Ern12} and Ernvall, Lahtonen,
+  Lu, and Vehkalahti \cite{ELLV15}.)} Whenever $N_s \ge \sqrt{U}$ for all $s$ and $\sigma$ is a
+  permutation of $\{0, \dots, U - 1\}$ with $N_{\sigma(0)} \ge N_{\sigma(1)} \ge \dots \ge
+  N_{\sigma(U - 1)}$,
+  \[
+  D_{B_0, \dots, B_{U-1}}(N_0, \dots, N_{U-1})
+    \le C_U \prod_{m=1}^{U-1} N_{\sigma(m - 1)}^{-(U - m) / m},
+  \]
+  and in particular $D_{B_0, \dots, B_{U-1}}(N, \dots, N) \le C_U N^{-\gamma_U}$ for all
+  $N \ge \sqrt{U}$. The exponent vector matches the lattice-dependent complex MIMO-MAC generalized
+  pigeonhole bound proved by Ernvall \cite{Ern12} and Ernvall, Lahtonen, Lu, and Vehkalahti
+  \cite{ELLV15}, while replacing their basis-dependent constant $K(\mathbf{L})$ by the explicit
+  lattice-independent constant $C_U$ valid uniformly across all unit-covolume real $U$-tuples and
+  all $N_s \ge \sqrt{U}$, settling the higher-dimensional uniform-constant question in Lahtonen's
+  fourth comment on \cite{Lah12}.
+\item \emph{(Sub-pigeonhole phase transition.)} One has $\gamma_2 = 1$, $\gamma_3 = 5/2$,
+  $\gamma_4 = 13/3$, and $\gamma_5 = 77/12$. For $U \ge 2$, $\gamma_U > U - 1$ holds if and only if
+  $U \ge 3$; hence every unit-covolume $U$-tuple satisfies universal sub-pigeonhole decay
+  $\lim_{N \to \infty} N^{U - 1} D(N, \dots, N) = 0$ for every $U \ge 3$, whereas this fails
+  precisely at $U = 2$. Moreover, $\gamma_U > U$ for all $U \ge 4$, and
+  $U - 1 < \gamma_U < (U - 1)^2 < U(U - 1)$ for all $U \ge 3$.
+\item \emph{(All-dimension global-NVD prime-cascade lower bound.)} For every $U \ge 2$ and every
+  gauge $g : \mathbb{R} \to \mathbb{R}$ with $\lim_{N \to \infty} g(N) = 0$, there exist unimodular
+  matrices $A_0, \dots, A_{U-1} \in \mathrm{SL}(U, \mathbb{R})$ (with $A_0 = I_U$) and a sequence
+  $N_j \ge \sqrt{U}$ with $N_{j+1} \ge N_j + 1$ such that $(A_0, \dots, A_{U-1})$ has global NVD
+  ($|\det[v_0, \dots, v_{U-1}]| > 0$ for all nonzero $v_s \in A_s(\mathbb{Z}^U)$) and satisfies
+  \[
+  D_{A_0, \dots, A_{U-1}}(N_j, \dots, N_j) > g(N_j)\, N_j^{-(U - 1)^2}
+  \qquad \text{for every } j \ge 0.
+  \]
+  Since $U(U - 1) - (U - 1)^2 = U - 1$, along $(N_j)$ this improves upon the algebraic number-field
+  exponent $-U(U - 1)$ of Ernvall and Vehkalahti \cite{EV12} and Ernvall, Lahtonen, Lu, and
+  Vehkalahti \cite{ELLV15} by a factor $N_j^{U - 1}$ for every $U \ge 2$ (yielding $-1$ versus $-2$
+  at $U = 2$, $-4$ versus $-6$ at $U = 3$, $-9$ versus $-12$ at $U = 4$, and $-16$ versus $-20$ at
+  $U = 5$).
+\end{enumerate}
+\end{theorem}
+
+\section{Basic lattice geometry and sharp Minkowski--Hermite bounds}\label{sec:minkowski}
+
+\subsection{Attainment, symmetries, and orthogonal-box Minkowski lemma}\label{subsec:attain}
+
+For $U \ge 1$, a matrix $B \in M_U(\mathbb{R})$ with $|\det B| = 1$ is invertible and generates the
+discrete lattice $\Lambda(B) = \{B z : z \in \mathbb{Z}^U\} \subset \mathbb{R}^U$. If
+$v = B z \in \overline{B}(0, N)$ with $N \ge 0$, then $|v_j| \le N$ for each coordinate $j$ and
+hence
+\[
+|z_i| = \Bigl|\sum_{j=0}^{U-1} (B^{-1})_{i, j} v_j\Bigr|
+  \le \Bigl(\sum_{j=0}^{U-1} |(B^{-1})_{i, j}|\Bigr) N.
+\]
+Thus $\Lambda(B) \cap \overline{B}(0, N)$ is the image of a subset of a finite integer box and is
+finite. Taking the first column $v^{(0)} = B e_0 \neq 0$ shows that the nonempty finite set
+$\{v \in \Lambda(B) \setminus \{0\} : \|v\|_2 \le \|v^{(0)}\|_2\}$ attains a positive minimum
+$l_1(B) > 0$. Likewise, for any unit-covolume plane lattices $B_1, B_2$ and radii
+$N_1 \ge l_1(B_1)$, $N_2 \ge l_1(B_2)$, the infimum $D_{B_1, B_2}(N_1, N_2)$ is attained by a
+nonzero pair $(v_1, v_2)$, is symmetric ($D_{B_1, B_2}(N_1, N_2) = D_{B_2, B_1}(N_2, N_1)$), is
+antitone in $(N_1, N_2)$, is invariant under independent right multiplications
+$B_i \mapsto B_i U_i$ by unimodular integer matrices $U_i \in \mathrm{GL}(2, \mathbb{Z})$
+($|\det U_i| = 1$, since $U_i(\mathbb{Z}^2) = \mathbb{Z}^2$), is invariant under simultaneous left
+rotations $(B_1, B_2) \mapsto (R(\theta) B_1, R(\theta) B_2)$ by $R(\theta) \in \mathrm{SO}(2)$
+(which preserve Euclidean norms and signed planar determinants), and agrees with the $U = 2$
+specialization of $D_{B_0, B_1}(N_0, N_1)$; see
+\leandecl{minParallelogramArea_attained_and_invariant}.
+
+Our upper bounds for both $U = 2$ and general $U \ge 2$ rest on a rotated-box formulation of
+Minkowski's convex body theorem \cite{Cas59}.
+
+\begin{lemma}[Rotated orthogonal-box Minkowski theorem]\label{lem:box-minkowski}
+Let $U \ge 1$, let $B, Q \in M_U(\mathbb{R})$ satisfy $|\det B| = |\det Q| = 1$, and let
+$r_0, \dots, r_{U-1} > 0$ satisfy $\prod_{i=0}^{U-1} r_i = 1$. There exists a nonzero lattice
+vector $v \in B(\mathbb{Z}^U) \setminus \{0\}$ such that $|(Q^{\mathsf{T}} v)_i| \le r_i$ for every
+$i \in \{0, \dots, U - 1\}$.
+\end{lemma}
+
+\begin{proof}
+Set $A = Q^{\mathsf{T}} B$, so $|\det A| = |\det Q| \cdot |\det B| = 1$. The lattice $\mathbb{Z}^U
+\subset \mathbb{R}^U$ has fundamental domain $F = [0, 1)^U$ of Lebesgue volume $1$, and the
+pullback $S = A^{-1}(\mathcal{R})$ of the closed axis-aligned box
+$\mathcal{R} = \prod_{i=0}^{U-1} [-r_i, r_i]$ is compact, centrally symmetric, and convex
+($\frac{1}{2}(x - y) \in S$ for all $x, y \in S$), with Lebesgue volume
+\[
+\mathrm{vol}(S) = |\det A^{-1}| \prod_{i=0}^{U-1} (2 r_i)
+  = 2^U \prod_{i=0}^{U-1} r_i = 2^U = 2^U \mathrm{vol}(F).
+\]
+By Minkowski's convex body theorem (in closed centrally symmetric form), there exists
+$z \in \mathbb{Z}^U \setminus \{0\}$ with $z \in S$, meaning $A z \in \mathcal{R}$. Setting
+$v = B z \in B(\mathbb{Z}^U) \setminus \{0\}$ yields $Q^{\mathsf{T}} v = A z \in \mathcal{R}$, so
+$|(Q^{\mathsf{T}} v)_i| \le r_i$ for all $i$. In particular, taking $Q = I_U$ and $r_i = 1$ gives
+$l_1(B) \le \sqrt{U}$ for every unit-covolume lattice in $\mathbb{R}^U$.
+\end{proof}
+
+\subsection{Hermite's planar constant and the inscribed-rectangle bound}\label{subsec:hermite}
+
+\begin{proposition}[Planar Hermite bound]\label{prop:hermite}
+Every unit-covolume plane lattice $B$ satisfies $0 < l_1(B) \le (4/3)^{1/4} < \sqrt{2}$, with
+equality $l_1(A_2^{\mathrm{unit}}) = (4/3)^{1/4}$ for the normalized hexagonal lattice
+$A_2^{\mathrm{unit}} = (4/3)^{1/4} \bigl(\begin{smallmatrix} 1 & 1/2 \\ 0 & \sqrt{3}/2
+\end{smallmatrix}\bigr)$ and $l_1(I_2) = 1$ for the standard square lattice.
+\end{proposition}
+
+\begin{proof}
+Let $v^{(1)} \in B(\mathbb{Z}^2) \setminus \{0\}$ attain $L = l_1(B) > 0$, and suppose toward a
+contradiction that $L > (4/3)^{1/4}$, so $L^4 > 4/3$. Form $Q \in \mathrm{SO}(2)$ with columns
+$u = v^{(1)} / L$ and $u^\perp = (-v^{(1)}_1 / L, v^{(1)}_0 / L)$, and apply
+Lemma~\ref{lem:box-minkowski} with half-sides $w_1 = L / 2 > 0$ and $h_1 = 2 / L > 0$ ($w_1 h_1 =
+1$) to obtain $v \in B(\mathbb{Z}^2) \setminus \{0\}$ with $|\langle u, v \rangle| \le L / 2$ and
+$|\langle u^\perp, v \rangle| \le 2 / L$. Since $L^4 > 4/3$ implies $4 / L^2 < 3 L^2 / 4$,
+\[
+\|v\|_2^2 = \langle u, v \rangle^2 + \langle u^\perp, v \rangle^2
+  \le \frac{L^2}{4} + \frac{4}{L^2}
+  < \frac{L^2}{4} + \frac{3 L^2}{4} = L^2,
+\]
+contradicting minimality of $L = l_1(B)$. Next, $\det A_2^{\mathrm{unit}} = (4/3)^{1/2}
+(\sqrt{3}/2) = 1$, and for every $(z_0, z_1) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$,
+\[
+\|A_2^{\mathrm{unit}} z\|_2^2
+  = \Bigl(\frac{4}{3}\Bigr)^{1/2} \Bigl(\Bigl(z_0 + \frac{z_1}{2}\Bigr)^2 + \frac{3}{4} z_1^2\Bigr)
+  = \Bigl(\frac{4}{3}\Bigr)^{1/2} (z_0^2 + z_0 z_1 + z_1^2)
+  \ge \Bigl(\frac{4}{3}\Bigr)^{1/2},
+\]
+with equality at $z = (1, 0)$, so $l_1(A_2^{\mathrm{unit}}) = (4/3)^{1/4}$. Finally, $l_1(I_2) = 1$,
+and $4/3 < 4$ gives $(4/3)^{1/4} < \sqrt{2}$ (see \leandecl{planeLattice_shortestVector_le_hermite}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constants}(1)]
+Let $B_1, B_2$ have unit covolume and let $N_1, N_2 \ge \sqrt{2}$. By
+Proposition~\ref{prop:hermite}, $l_1(B_i) \le (4/3)^{1/4} < \sqrt{2} \le N_i$. Choose
+$v_2 \in B_2(\mathbb{Z}^2) \setminus \{0\}$ with $\|v_2\|_2 = L = l_1(B_2) \le N_2$, and form
+$Q \in \mathrm{SO}(2)$ with columns $v_2 / L$ and $(-v_{2, 1} / L, v_{2, 0} / L)$. Set
+$h = h_*(N_1) = \sqrt{2 / (N_1^2 + \sqrt{N_1^4 - 4})} > 0$. Since $N_1^2 \ge 2$, rationalizing
+gives
+\[
+N_1^2 - h^2 = \frac{N_1^2 + \sqrt{N_1^4 - 4}}{2} = \frac{1}{h^2},
+\]
+so $w = \sqrt{N_1^2 - h^2} = 1 / h > 0$ obeys $w h = 1$ and $w^2 + h^2 = N_1^2$. Moreover,
+$\sqrt{N_1^4 - 4} \ge N_1^2 - 2$ for $N_1^2 \ge 2$, so $N_1^2 + \sqrt{N_1^4 - 4} \ge 2(N_1^2 - 1)$
+and $h_*(N_1) \le (N_1^2 - 1)^{-1/2}$. By Lemma~\ref{lem:box-minkowski}, there exists
+$v_1 \in B_1(\mathbb{Z}^2) \setminus \{0\}$ with $|(Q^{\mathsf{T}} v_1)_0| \le w$ and
+$|(Q^{\mathsf{T}} v_1)_1| \le h$. Then $\|v_1\|_2^2 \le w^2 + h^2 = N_1^2$ and
+\[
+|\det(v_1, v_2)| = |v_{1, 0} v_{2, 1} - v_{1, 1} v_{2, 0}|
+  = L \cdot |(Q^{\mathsf{T}} v_1)_1| \le l_1(B_2) h_*(N_1),
+\]
+so $D_{B_1, B_2}(N_1, N_2) \le l_1(B_2) h_*(N_1)$, and by symmetry also
+$\le l_1(B_1) h_*(N_2)$. Since $l_1(B_i) \le (4/3)^{1/4}$ and $h_*$ is antitone on
+$[\sqrt{2}, \infty)$, the uniform chain of inequalities follows, and
+$N h_*(N) = \sqrt{2 / (1 + \sqrt{1 - 4 / N^4})} \to 1$ as $N \to \infty$.
+\end{proof}
+
+\section{Gaussian and Eisenstein prime rotations: optimality of constants}\label{sec:primes}
+
+To establish parts~(2) and (3) of Theorem~\ref{thm:constants} without external machinery on primes
+in arithmetic progressions, we combine elementary factorial constructions with Thue's modular
+pigeonhole lemma.
+
+\begin{lemma}[Thue's modular pigeonhole lemma and norm representations]\label{lem:thue}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item For every integer $p \ge 2$ and every $u \in \mathbb{Z}$, writing
+  $k = \lfloor \sqrt{p} \rfloor$, there exist $x, y \in \mathbb{Z}$ not both zero with $|x| \le k$,
+  $|y| \le k$, and $p \mid (x - u y)$.
+\item For every $M \in \mathbb{N}$, there exist a prime $p > M$ and integers $a, b \ge 1$ with
+  $a^2 + b^2 = p$.
+\item For every $M \in \mathbb{N}$, there exist a prime $p > M$ and integers $a, b \ge 1$ with
+  $a^2 + a b + b^2 = p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $(k + 1)^2 > p$, the map $(r, s) \mapsto (r - u s) \bmod p$ from $\{0, \dots, k\}^2$ into
+$\{0, \dots, p - 1\}$ identifies two distinct pairs $(r_1, s_1) \neq (r_2, s_2)$; set
+$x = r_1 - r_2$ and $y = s_1 - s_2$.
+
+(2) Set $F = 2 \cdot M!$ and let $p$ be the least prime factor of $F^2 + 1 \ge 5$. Then $p$ is odd
+and $p > M$. Part~(1) with $u = F$ provides $(x, y) \neq (0, 0)$ with
+$|x|, |y| \le \lfloor \sqrt{p} \rfloor$ and $x \equiv F y \pmod p$. Hence
+$x^2 + y^2 \equiv (F^2 + 1) y^2 \equiv 0 \pmod p$ while $0 < x^2 + y^2 \le 2 k^2 < 2 p$ (as $p$ is
+not a square), forcing $x^2 + y^2 = p$ with $a = |x| \ge 1$ and $b = |y| \ge 1$.
+
+(3) Set $F = 3 \cdot M!$ and let $p$ be the least prime factor of $F^2 + F + 1 \ge 13$. Then
+$p > M$, $p \neq 3$, and $p \neq 2$ (as $F(F + 1)$ is even), so $p \ge 5$. Part~(1) with $u = F$
+provides $(x, y) \neq (0, 0)$ with $|x|, |y| \le \lfloor \sqrt{p} \rfloor$ and
+$x \equiv F y \pmod p$, giving $x^2 + x y + y^2 \equiv (F^2 + F + 1) y^2 \equiv 0 \pmod p$ and
+$0 < x^2 + x y + y^2 \le 3 k^2 < 3 p$. Thus $x^2 + x y + y^2 = m p$ with $m \in \{1, 2\}$; parity
+rules out $m = 2$ (since $x^2 + x y + y^2$ even forces $2 \mid x$ and $2 \mid y$, hence
+$4 \mid 2 p$ and $2 \mid p$), so $x^2 + x y + y^2 = p$. Taking $(a, b) = (|x|, |y|)$ when
+$x y > 0$ and $(a, b) = (|x| - |y|, |y|)$ when $x y < 0$ with $|x| > |y|$ (symmetric if
+$|y| > |x|$, while $|x| = |y|$ or $x y = 0$ would make $p$ a square) yields $a, b \ge 1$ with
+$a^2 + a b + b^2 = p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constants}(2)--(3)]
+First let $p = a^2 + b^2$ be a Gaussian prime with $a, b \ge 1$, and pick $\theta_p \in (0, \pi/2)$
+with $\cos \theta_p = a / \sqrt{p}$ and $\sin \theta_p = b / \sqrt{p}$. For nonzero
+$u, z \in \mathbb{Z}^2$ with $\|u\|_2 \le N < \sqrt{p}$ and $\|R(\theta_p) z\|_2 = \|z\|_2 \le N <
+\sqrt{p}$, we have $1 \le u_0^2 + u_1^2, z_0^2 + z_1^2 \le p - 1$ and
+\[
+\det(u, R(\theta_p) z) = \frac{k}{\sqrt{p}}, \qquad
+k = u_0 (b z_0 + a z_1) - u_1 (a z_0 - b z_1) \in \mathbb{Z}.
+\]
+With $L = u_0 (a z_0 - b z_1) + u_1 (b z_0 + a z_1) \in \mathbb{Z}$, Brahmagupta's identity gives
+\[
+L^2 + k^2 = (a^2 + b^2)(u_0^2 + u_1^2)(z_0^2 + z_1^2) = p (u_0^2 + u_1^2)(z_0^2 + z_1^2).
+\]
+If $k = 0$, primality forces $p \mid L$, so $p^2 \mid L^2$ and $p$ divides $u_0^2 + u_1^2$ or
+$z_0^2 + z_1^2$, a contradiction. Thus $|k| \ge 1$ and
+$D_{\mathbb{Z}^2, R(\theta_p)}(N, N) \ge 1 / \sqrt{p}$ for all $N \in [1, \sqrt{p})$. Whenever
+$\max(\sqrt{2}, \sqrt{p/4 + 1}) < N < \sqrt{p}$, Theorem~\ref{thm:constants}(1) and $l_1(I_2) = 1$
+give $D_{\mathbb{Z}^2, R(\theta_p)}(N, N) \le (N^2 - 1)^{-1/2} < 2 / \sqrt{p}$, forcing the
+attaining integer $|k| \in [1, 2)$ to equal $1$ and giving $D_{\mathbb{Z}^2, R(\theta_p)}(N, N) =
+1 / \sqrt{p}$. For any $\varepsilon, M > 0$, put $\delta = \min(\varepsilon / 2, 1/2)$, pick
+$p > (\max(M, 2) / (1 - \delta))^2$ via Lemma~\ref{lem:thue}(2), and set
+$N = (1 - \delta) \sqrt{p} \ge \max(M, 2)$ to get
+$N \cdot D_{\mathbb{Z}^2, R(\theta_p)}(N, N) \ge 1 - \delta > 1 - \varepsilon$, matching
+$N \cdot D_{\mathbb{Z}^2, R(\theta)}(N, N) \le N h_*(N) \to 1$.
+
+Now let $p = a^2 + a b + b^2$ be prime with $a, b \ge 1$, and choose $\theta_p$ with
+$\cos \theta_p = (a + b/2) / \sqrt{p}$ and $\sin \theta_p = (b \sqrt{3}/2) / \sqrt{p}$. For nonzero
+$u, z \in \mathbb{Z}^2$ with $\|A_2^{\mathrm{unit}} u\|_2, \|R(\theta_p) A_2^{\mathrm{unit}} z\|_2
+\le N < (4/3)^{1/4} \sqrt{p}$, the Eisenstein norms satisfy
+$1 \le u_0^2 + u_0 u_1 + u_1^2, z_0^2 + z_0 z_1 + z_1^2 < p$. Setting $q_0 = a z_0 - b z_1$,
+$q_1 = b z_0 + (a + b) z_1$, $k = u_0 q_1 - u_1 q_0 \in \mathbb{Z}$, and
+$L = u_0 q_0 + u_1 q_1 + u_0 q_1 \in \mathbb{Z}$, the identity $(4/3)^{1/2} (\sqrt{3}/2) = 1$ and
+Eisenstein-norm multiplicativity yield
+\[
+\det\bigl(A_2^{\mathrm{unit}} u,\, R(\theta_p) A_2^{\mathrm{unit}} z\bigr) = \frac{k}{\sqrt{p}},
+\qquad
+L^2 - L k + k^2 = p (u_0^2 + u_0 u_1 + u_1^2)(z_0^2 + z_0 z_1 + z_1^2).
+\]
+Again $k = 0$ would imply $p \mid L$ and force $p$ to divide a factor in $[1, p - 1]$, so
+$|k| \ge 1$ and $D_{A_2^{\mathrm{unit}}, R(\theta_p) A_2^{\mathrm{unit}}}(N, N) \ge 1 / \sqrt{p}$
+for all $N \in [(4/3)^{1/4},\, (4/3)^{1/4} \sqrt{p})$. Furthermore, for every radius $N$ with
+$\max(\sqrt{2}, \sqrt{p / (2 \sqrt{3}) + 1}) < N < (4/3)^{1/4} \sqrt{p}$, applying
+Theorem~\ref{thm:constants}(1) yields
+$D(N, N) \le (4/3)^{1/4} (N^2 - 1)^{-1/2} < 2 / \sqrt{p}$, forcing $|k| = 1$ and exact equality
+$D(N, N) = 1 / \sqrt{p}$. Setting $N = (1 - \delta) (4/3)^{1/4} \sqrt{p}$ along arbitrarily large
+Eisenstein primes from Lemma~\ref{lem:thue}(3) yields
+$N \cdot D(N, N) \ge (1 - \delta) (4/3)^{1/4} > (4/3)^{1/4} - \varepsilon$, matching
+Theorem~\ref{thm:constants}(1).
+\end{proof}
+
+Table~\ref{tab:primes} lists numerical instances at $N = \sqrt{p - 1}$ (Gaussian) and
+$N = (4/3)^{1/4} \sqrt{p - 1}$ (Eisenstein), illustrating convergence to $1$ and
+$(4/3)^{1/4} \approx 1.074570$ and showing that every Eisenstein prime $p \ge 13$ exceeds the
+rotated-square ceiling $1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Gaussian and Eisenstein prime-rotation values versus Theorem~\ref{thm:constants}(1).}
+\label{tab:primes}
+\small
+\begin{tabular}{@{}lrlrrrr@{}}
+\toprule
+Family & $p$ & $(a, b)$ & $N$ & $D(N, N) = p^{-1/2}$ & $l_1 (N^2 - 1)^{-1/2}$ & $N \cdot D(N, N)$ \\
+\midrule
+Gaussian & $5$ & $(2, 1)$ & $2.0000$ & $0.447214$ & $0.577350$ & $0.894427$ \\
+Gaussian & $13$ & $(3, 2)$ & $3.4641$ & $0.277350$ & $0.301511$ & $0.960769$ \\
+Gaussian & $29$ & $(5, 2)$ & $5.2915$ & $0.185695$ & $0.192450$ & $0.982607$ \\
+Gaussian & $101$ & $(10, 1)$ & $10.0000$ & $0.099504$ & $0.100504$ & $0.995037$ \\
+Gaussian & $1009$ & $(28, 15)$ & $31.7490$ & $0.031481$ & $0.031513$ & $0.999504$ \\
+Eisenstein & $7$ & $(2, 1)$ & $2.6321$ & $0.377964$ & $0.441340$ & $0.994858$ \\
+Eisenstein & $13$ & $(3, 1)$ & $3.7224$ & $0.277350$ & $0.299692$ & $1.032413$ \\
+Eisenstein & $31$ & $(5, 1)$ & $5.8857$ & $0.179605$ & $0.185268$ & $1.057096$ \\
+Eisenstein & $103$ & $(9, 2)$ & $10.8526$ & $0.098533$ & $0.099438$ & $1.069341$ \\
+Eisenstein & $1009$ & $(27, 8)$ & $34.1165$ & $0.031481$ & $0.031511$ & $1.074037$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unified all-dimension backward-Babai Vandermonde--Lagrange cascade}\label{sec:cascade}
+
+We now construct a single prime-matrix perturbation and modular-annihilation mechanism in arbitrary
+dimension $U \ge 2$ that proves Theorem~\ref{thm:main} (at $U = 2$), supplies the open-dense
+approximation step for Theorem~\ref{thm:baire}, and proves Theorem~\ref{thm:multiuser}(3) for all
+$U \ge 2$.
+
+\subsection{Two-pass backward-Babai unimodular approximation of modular rank one}\label{subsec:babai}
+
+Fix an integer $U \ge 2$, a prime $p \ge 2$, a proximity parameter $K \ge 2 U \cdot 6^U$, and a
+slope parameter $a \ge K^2$ such that $d = \lfloor p^{1 / U} \rfloor \ge a^2$ (so
+$1 \le K \le a \le d$ and $d^U \le p < (d + 1)^U$). Put $b = p - d^U$, satisfying
+$0 \le b < (d + 1)^U - d^U \le 2^U d^{U - 1}$, and define $V_{U, p}(a) \in M_U(\mathbb{Z})$ by
+\[
+V_{U, p}(a)_{i, c} = \begin{cases}
+a^{U - 1} d^{U - 1} & \text{if } i = c, \\
+a^{U - 1 + (i - c)} d^{U - 1 - (i - c)} & \text{if } c < i, \\
+-b\, a^{U - 2} & \text{if } i = c - 1, \\
+(-b\, a^{U - 1 - (c - i)} d^{c - 1 - i}) \bmod p & \text{if } i \le c - 2,
+\end{cases}
+\]
+for $0 \le i, c < U$, where $x \bmod p \in \{0, \dots, p - 1\}$ is the Euclidean remainder. When
+$U = 2$, the fourth branch is vacuous and
+\[
+V_{2, p}(a) = \begin{pmatrix} a d & -b \\ a^2 & a d \end{pmatrix}, \qquad
+\det V_{2, p}(a) = a^2 (d^2 + b) = a^2 p.
+\]
+For $U \ge 4$, the unreduced entries $-b\, a^{U - 1 - k} d^{k - 1}$ ($k = c - i \ge 2$) would
+exceed the diagonal $D_0 = a^{U - 1} d^{U - 1}$ severely as $d$ grows; reducing modulo $p$ caps
+them below $p \le 2^U d^U$ while preserving both the determinant and rank one modulo $p$. To bring
+the normalized matrix within $3 / K$ of $I_U$ uniformly as $p \to \infty$, we perform two
+upper-triangular backward-Babai column passes using truncated integer division $\mathrm{tdiv}(x,
+D_0)$ ($x = D_0\, \mathrm{tdiv}(x, D_0) + \mathrm{tmod}(x, D_0)$ with
+$|\mathrm{tdiv}(x, D_0)| \le |x| / D_0$ and $|\mathrm{tmod}(x, D_0)| < D_0$):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item Given $W_0, \dots, W_{U - 1} \in \mathbb{Z}^U$, set $\mathcal{B}_{D_0}(W, v, 0) = v$ and
+  $\mathcal{B}_{D_0}(W, v, m_1 + 1) = \mathcal{B}_{D_0}\bigl(W,\, v - \mathrm{tdiv}(v_{m_1}, D_0)
+  W_{m_1},\, m_1\bigr)$ for $0 \le m_1 < U$, reducing coordinates $m_1, \dots, 0$ downward.
+\item \emph{(First pass: short matrix $S_{U, p}(a)$.)} Define columns $w^{(0)}, \dots, w^{(U - 1)}$
+  recursively by $w^{(c)} = \mathcal{B}_{D_0}(w, V_{U, p}(a)_{\bullet, c}, c)$.
+\item \emph{(Second pass: scaled cascade matrix $M_{U, p}(K, a)$.)} Define
+  \begin{align*}
+  M_{U, p}(K, a)_{\bullet, c}
+    &= \mathcal{B}_{D_0}\bigl(w,\, K\, S_{U, p}(a)_{\bullet, c},\, c\bigr), \\
+  \widetilde{M}_{U, p}(K, a)
+    &= \bigl(K a^{U - 1} p^{(U - 1) / U}\bigr)^{-1} M_{U, p}(K, a).
+  \end{align*}
+\end{enumerate}
+
+\begin{lemma}[Determinant, modular rank one, and uniform closeness to $I_U$]\label{lem:babai}
+Let $U \ge 2$, $p \ge 2$, $K \ge 2 U \cdot 6^U$, $a \ge K^2$, and
+$d = \lfloor p^{1 / U} \rfloor \ge a^2$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item $\det V_{U, p}(a) = a^{U(U - 1)} p^{U - 1}$ and
+  $\det M_{U, p}(K, a) = (K a^{U - 1})^U p^{U - 1}$, so $\det \widetilde{M}_{U, p}(K, a) = 1$.
+\item For every $w \in \mathbb{Z}^U$ and every $0 \le i < U$, writing $z = M_{U, p}(K, a) w$, one
+  has $p \mid (d^i z_i - a^i z_0)$.
+\item For all $0 \le i, c < U$, $|(\widetilde{M}_{U, p}(K, a) - I_U)_{i, c}| \le 3 / K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Over $\mathbb{R}$, form the unit lower-bidiagonal matrix $L \in M_U(\mathbb{R})$ with
+$L_{i, i} = 1$, $L_{i, i - 1} = -a / d$ for $i \ge 1$, and $L_{i, j} = 0$ otherwise ($\det L = 1$).
+Because the mod-$p$ reductions occur only for $i \le c - 2$, they affect only strict superdiagonal
+entries $c > i$ of $L V_{U, p}(a)$, while all strict subdiagonal entries $c < i$ vanish identically;
+thus $L V_{U, p}(a)$ is upper triangular with $(0, 0)$ entry $a^{U - 1} d^{U - 1}$ and $(i, i)$
+entries ($i \ge 1$) equal to
+\[
+a^{U - 1} d^{U - 1} - \frac{a}{d} (-b\, a^{U - 2})
+  = \frac{a^{U - 1} (d^U + b)}{d} = \frac{a^{U - 1} p}{d}.
+\]
+Multiplying the $U$ diagonal entries gives $\det V_{U, p}(a) = a^{U(U - 1)} p^{U - 1}$. Both
+backward-Babai passes act on the right by unit upper-triangular integer matrices, so
+$\det S_{U, p}(a) = \det V_{U, p}(a)$, $\det M_{U, p}(K, a) = K^U \det S_{U, p}(a) =
+(K a^{U - 1})^U p^{U - 1}$, and $\det \widetilde{M}_{U, p}(K, a) = 1$.
+
+(2) Call $v \in \mathbb{Z}^U$ admissible if $p \mid (d v_{r + 1} - a v_r)$ for every
+$0 \le r \le U - 2$. Modulo $p$, column $c$ of $V_{U, p}(a)$ agrees with the unreduced column
+$f_c$, which obeys $d f_c(r + 1) - a f_c(r) = 0$ for $r + 1 \neq c$ and
+$d \cdot a^{U - 1} d^{U - 1} - a (-b\, a^{U - 2}) = a^{U - 1} p \equiv 0 \pmod p$ for $r + 1 = c$.
+Admissibility is preserved under $\mathbb{Z}$-linear combinations, so every column of
+$S_{U, p}(a)$ and $M_{U, p}(K, a)$, and hence $z = M_{U, p}(K, a) w$, is admissible. Induction on
+$i$ via $d^{i + 1} z_{i + 1} - a^{i + 1} z_0 = d^i (d z_{i + 1} - a z_i) + a (d^i z_i - a^i z_0)$
+gives $p \mid (d^i z_i - a^i z_0)$.
+
+(3) Strong induction on $c < U$ shows that $w^{(c)} = S_{U, p}(a)_{\bullet, c}$ satisfies
+$|w^{(c)}_i| \le 2 D_0$ for $i < c$, $|w^{(c)}_c - D_0| \le (a / d) D_0$, and
+$|w^{(c)}_i| \le 2 (a / d)^{i - c} D_0$ for $i > c$. For $c = 0$, $w^{(0)}_i = (a / d)^i D_0$. For
+$c = c_1 + 1$, $|-b\, a^{U - 2}| \le 2^U d^{U - 1} a^{U - 2} < D_0$ (as $2^U < 6^U < K \le a$), so
+the top quotient at $m_1 = c_1$ vanishes, while entries with $i < c_1$ (present only for $U \ge 3$)
+lie in $[0, p) \subseteq [0, 2^U (d / a^{U - 1}) D_0]$. Descending through $r = c_1, \dots, 0$
+($t = c_1 - r$), active upper coordinates remain at most $3^t \cdot 2^U (d / a^{U - 1}) D_0$, while
+coordinate $r$ enters $[-D_0, D_0]$ and receives fewer than $U$ later shifts each bounded by
+\[
+|q_{r'}| \cdot 2 \frac{a}{d} D_0
+  \le 2 \cdot 3^U 2^U \frac{d}{a^{U - 1}} \cdot \frac{a}{d} D_0
+  = \frac{2 \cdot 6^U}{a^{U - 2}} D_0 \le \frac{1}{U} D_0
+\]
+(using $a^{U - 2} \ge a \ge K \ge 2 U \cdot 6^U$ for $U \ge 3$), preserving all three bounds
+(including $|w^{(c)}_c - D_0| \le (a / d) D_0$ and $|w^{(c)}_i| \le 2 (a / d)^{i - c} D_0$ for
+$i > c$).
+
+In the second pass, $K\, S_{U, p}(a)_{\bullet, c}$ starts with upper entries at most $2 K D_0$,
+diagonal offset $|K w^{(c)}_c - K D_0| \le K (a / d) D_0 \le D_0$, and lower entries at most
+$2 K (a / d) D_0 \le D_0$. Descending through $c - 1, \dots, 0$ keeps active upper entries at most
+$2 \cdot 3^t K D_0$, so each quotient obeys $|q_r| \le 2 \cdot 3^U K$ and shifts coordinates
+$i > r$ by at most $4 \cdot 3^U K (a / d) D_0 \le (1 / U) D_0$ (as $d \ge a^2 \ge a K^2$ and
+$K \ge 2 U \cdot 6^U \ge 4 U \cdot 3^U$). Hence
+$|M_{U, p}(K, a)_{i, c} - \delta_{i, c} K D_0| \le 2 D_0$ for all $i, c$. Dividing by
+$S = K a^{U - 1} p^{(U - 1) / U} \ge K D_0$ yields $|\widetilde{M}_{U, p}(K, a)_{i, c}| \le 2 / K$
+for $i \neq c$, while
+\[
+0 \le 1 - \frac{K D_0}{S}
+  = 1 - \Bigl(\frac{d}{p^{1 / U}}\Bigr)^{U - 1}
+  \le 1 - \Bigl(\frac{d}{d + 1}\Bigr)^{U - 1}
+  \le \frac{U - 1}{d + 1} \le \frac{1}{K}
+\]
+gives $|\widetilde{M}_{U, p}(K, a)_{i, i} - 1| \le 2 / K + 1 / K = 3 / K$.
+\end{proof}
+
+Table~\ref{tab:cascade} displays explicit two-dimensional cascade matrices $M_{2, p}(K, K^2)$: for
+$U = 2$, $K \ge 3$, and $d \ge K^4$, both Babai quotients vanish since $K b \le 2 K d < K^2 d$, so
+$M_{2, p}(K, K^2) = \bigl(\begin{smallmatrix} K^3 d & -K b \\ K^5 & K^3 d \end{smallmatrix}\bigr)$
+with $\det M_{2, p}(K, K^2) = K^6 p$ and unimodular factor $(K^3 \sqrt{p})^{-1}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit two-dimensional cascade matrices $M_{2, p}(K, K^2)$ and closeness to $I_2$.}
+\label{tab:cascade}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$K$ & $a = K^2$ & Prime $p$ & $d = \lfloor \sqrt{p} \rfloor$ & $b = p - d^2$ &
+  $\|\widetilde{M} - I_2\|_{\max}$ & $3 / K$ & $(K^3 \sqrt{p})^{-1}$ \\
+\midrule
+$3$ & $9$ & $6659$ & $81$ & $98$ & $0.133438$ & $1.0000$ & $4.539 \times 10^{-4}$ \\
+$4$ & $16$ & $65537$ & $256$ & $1$ & $0.062500$ & $0.7500$ & $6.103 \times 10^{-5}$ \\
+$5$ & $25$ & $390647$ & $625$ & $22$ & $0.039999$ & $0.6000$ & $1.280 \times 10^{-5}$ \\
+$10$ & $100$ & $100000007$ & $10000$ & $7$ & $0.010000$ & $0.3000$ & $1.000 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Vandermonde--Lagrange modular annihilation and the stage lower
+bound}\label{subsec:vandermonde}
+
+Left multiplication $B'_s = M_{U, p}(K, s K^2) B_s$ ($1 \le s \le U - 1$) with a single prime $p$
+and distinct slopes $a_s = s K^2$ forces every image vector $z^{(s)} = B'_s y^{(s)}$ onto the
+geometric-progression line $(1, a_s / d, \dots, (a_s / d)^{U - 1})$ modulo $p$, independently of
+the previous matrix $B_s$.
+
+\begin{lemma}[Vandermonde--Lagrange modular non-vanishing]\label{lem:vandermonde}
+Let $U \ge 2$, let $p$ be prime, let $K, H \ge 1$, set $E = \prod_{r=1}^{U-1} (1 + r K^2)$, and
+assume $d = \lfloor p^{1 / U} \rfloor \ge 4 U H E$. Let $u^{(0)} \in \mathbb{Z}^U \setminus \{0\}$
+satisfy $|u^{(0)}_i| \le H$ for all $i$, and for each $1 \le s \le U - 1$ let
+$z^{(s)} = M_{U, p}(K, s K^2) w^{(s)} \in \mathbb{Z}^U \setminus \{0\}$ satisfy $|z^{(s)}_i| < p$
+for all $i$. Then $\mathcal{Z} = [u^{(0)}, z^{(1)}, \dots, z^{(U - 1)}] \in M_U(\mathbb{Z})$
+satisfies $|\det \mathcal{Z}| \ge 1$.
+\end{lemma}
+
+\begin{proof}
+We show $\det(\mathcal{Z} \bmod p) \neq 0$ in $\mathbb{F}_p$. Since $1 < 4 U H E \le d < d^U \le p$,
+we have $d \not\equiv 0 \pmod p$. For each $s \ge 1$, Lemma~\ref{lem:babai}(2) gives
+$d^i z^{(s)}_i \equiv a_s^i z^{(s)}_0 \pmod p$ with $a_s = s K^2$; hence
+$z^{(s)}_0 \not\equiv 0 \pmod p$ (else $p \mid z^{(s)}_i$ for all $i$, contradicting
+$|z^{(s)}_i| < p$ and $z^{(s)} \neq 0$).
+
+Suppose $\mathcal{Z} \lambda \equiv 0 \pmod p$ for some nonzero $\lambda \in \mathbb{F}_p^U$. Form
+$P(X) = \prod_{r=1}^{U-1} (X - r K^2) = \sum_{i=0}^{U-1} c_i X^i \in \mathbb{Z}[X]$, which obeys
+$\sum_{i=0}^{U-1} |c_i| = \prod_{r=1}^{U-1} (1 + r K^2) = E$ (so $|c_i| \le E$) and $|c_i| \ge 1$
+for every $0 \le i \le U - 1$. Summing $c_i d^i$ times row $i$ of
+$\mathcal{Z} \lambda \equiv 0 \pmod p$ annihilates each column $s \ge 1$, since
+$\sum_{i=0}^{U-1} c_i d^i z^{(s)}_i \equiv z^{(s)}_0 P(s K^2) = 0 \pmod p$, leaving
+$\lambda_0 L_0 \equiv 0 \pmod p$ with $L_0 = \sum_{i=0}^{U-1} c_i d^i u^{(0)}_i \in \mathbb{Z}$.
+Let $i_*$ be the largest index with $u^{(0)}_{i_*} \neq 0$; then
+$|c_{i_*} d^{i_*} u^{(0)}_{i_*}| \ge d^{i_*}$, the sum of all terms $i < i_*$ has modulus at most
+$U E H d^{i_* - 1} \le \frac{1}{4} d^{i_*} < d^{i_*}$, and
+$|L_0| \le U E H d^{U - 1} \le \frac{1}{4} d^U < p$. Thus $0 < |L_0| < p$, so $\lambda_0 = 0$.
+
+Next, for each $1 \le s \le U - 1$, form $P_s(X) = \prod_{r \neq s} (X - r K^2) =
+\sum_{i=0}^{U-2} c_{s, i} X^i \in \mathbb{Z}[X]$. Using $\lambda_0 = 0$ and summing $c_{s, i} d^i$
+times row $i$ of $\mathcal{Z} \lambda \equiv 0 \pmod p$ leaves
+$\lambda_s z^{(s)}_0 P_s(s K^2) \equiv 0 \pmod p$. For every $r \neq s$, we have
+$0 < |s - r| K^2 \le E < d < p$, so $P_s(s K^2) \not\equiv 0 \pmod p$ and hence $\lambda_s = 0$,
+contradicting $\lambda \neq 0$.
+\end{proof}
+
+\begin{proposition}[All-dimension Bertrand stage step]\label{prop:stage}
+Let $U \ge 2$ and $K \ge 2 U \cdot 6^U$, and let $B_1, \dots, B_{U - 1} \in M_U(\mathbb{Z})$ have
+determinants $\det B_s = \Delta_s \ge 1$, with unimodular normalizations
+$A_s = \Delta_s^{-1 / U} B_s \in \mathrm{SL}(U, \mathbb{R})$. There exists
+$c_{\mathrm{stage}}(U, K, \Delta) > 0$, independent of the matrices $B_s$ and the scale $M$, such
+that for every real $M \ge 1$ there exist a prime $p$ and integer matrices
+$B'_s = M_{U, p}(K, s K^2) B_s$ ($1 \le s \le U - 1$) of determinants
+$\Delta'_s = \Delta_s (K (s K^2)^{U - 1})^U p^{U - 1}$ whose normalizations
+$A'_s = (\Delta'_s)^{-1 / U} B'_s \in \mathrm{SL}(U, \mathbb{R})$ satisfy:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item $|(A'_s - A_s)_{i, c}| \le \frac{3}{K} \sum_{j=0}^{U-1} |(A_s)_{j, c}|$ for all
+  $1 \le s \le U - 1$ and $0 \le i, c < U$;
+\item setting $A'_0 = I_U$, every tuple of nonzero vectors
+  $v^{(s)} \in A'_s(\mathbb{Z}^U) \cap \overline{B}(0, M)$ ($0 \le s < U$) satisfies
+  $|\det[v^{(0)}, \dots, v^{(U - 1)}]| \ge c_{\mathrm{stage}}(U, K, \Delta)\, M^{-(U - 1)^2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $E = \prod_{r=1}^{U-1} (1 + r K^2)$, $a_{\mathrm{top}} = U K^2$, and
+$\Delta_{\max} = 1 + \max_s \Delta_s$, and define
+$L = \max(4 U E,\, 2 \Delta_{\max} K a_{\mathrm{top}}^{U - 1}) + a_{\mathrm{top}}^2$ together with
+$H = \lceil M \rceil \in [1, 2 M]$. By Bertrand's postulate applied to $n_0 = (L H)^U \ge 1$, there
+exists a prime $p$ with $(L H)^U < p \le 2 (L H)^U \le 2 (2 L)^U M^U$. Then
+$d = \lfloor p^{1 / U} \rfloor \ge L H$, so $d \ge 4 U H E$, $d \ge (s K^2)^2$ for all
+$1 \le s \le U - 1$, and $p^{1 / U} > 2 \Delta_{\max} K a_{\mathrm{top}}^{U - 1} M$. Since
+$A'_s = \widetilde{M}_{U, p}(K, s K^2) A_s$, Lemma~\ref{lem:babai}(1), (3) gives $\det A'_s = 1$
+and part~(1).
+
+For nonzero $v^{(0)} = u^{(0)} \in \mathbb{Z}^U \cap \overline{B}(0, M)$ and
+$v^{(s)} = (\Delta'_s)^{-1 / U} z^{(s)} \in \overline{B}(0, M)$ with
+$z^{(s)} = M_{U, p}(K, s K^2) (B_s y^{(s)}) \in \mathbb{Z}^U \setminus \{0\}$ ($s \ge 1$), we have
+$|u^{(0)}_i| \le M \le H$ and
+\[
+|z^{(s)}_i| = (\Delta'_s)^{1 / U} |v^{(s)}_i|
+  \le \Delta_s^{1 / U} K (s K^2)^{U - 1} M \cdot p^{(U - 1) / U}
+  < p^{1 / U} \cdot p^{(U - 1) / U} = p.
+\]
+Hence $|\det[u^{(0)}, z^{(1)}, \dots, z^{(U - 1)}]| \ge 1$ by Lemma~\ref{lem:vandermonde}.
+Factoring out the $U - 1$ scalars
+$(\Delta'_s)^{-1 / U} = (\Delta_s^{1 / U} K (s K^2)^{U - 1})^{-1} p^{-(U - 1) / U}$ and bounding
+$p \le 2 (2 L)^U M^U$ yields part~(2) with
+\[
+c_{\mathrm{stage}}(U, K, \Delta)
+  = \bigl(2 (2 L)^U\bigr)^{-(U - 1)^2 / U}
+    \prod_{s=1}^{U-1} \bigl(\Delta_s^{1 / U} K (s K^2)^{U - 1}\bigr)^{-1} > 0.
+\]
+Specializing to $U = 2$ (where $2 U \cdot 6^U = 144$) produces the planar single-stage bound
+$D_{\mathbb{Z}^2, A'}(M, M) \ge c(K, \Delta) / M$ (formalized as
+\leandecl{prime_cascade_stage_lower_bound}).
+\end{proof}
+
+\subsection{Recursive cascade limit and proof of Theorems~\texorpdfstring{\ref{thm:main}}{1.1} and
+\texorpdfstring{\ref{thm:multiuser}(3)}{1.5(3)}}\label{subsec:cascade-limit}
+
+\begin{lemma}[Leibniz tail-perturbation stability]\label{lem:leibniz}
+Given $U \ge 2$, unimodular matrices $A_0, \dots, A_{U - 1}$ with $A_0 = I_U$, a radius $M \ge 1$,
+and $\eta > 0$, there exists $\delta \in (0, 1)$ such that whenever $A'_0 = I_U$ and
+$\max_{s, i, c} |(A'_s - A_s)_{i, c}| \le \delta$, every tuple of nonzero vectors
+$v^{(s)} = A'_s y^{(s)} \in \overline{B}(0, M)$ ($y^{(s)} \in \mathbb{Z}^U \setminus \{0\}$) obeys
+$w^{(s)} = A_s y^{(s)} \in \overline{B}(0, 2 M) \setminus \{0\}$ and
+$|\det[v^{(0)}, \dots, v^{(U - 1)}]| \ge |\det[w^{(0)}, \dots, w^{(U - 1)}]| - \eta$.
+\end{lemma}
+
+\begin{proof}
+Set $C_{\mathrm{inv}} = 1 + \sum_{s, i, j} |(A_s^{-1})_{i, j}|$. If
+$\delta \le (2 U C_{\mathrm{inv}})^{-1}$ and $\|A'_s y\|_2 \le M$, then
+$y = A_s^{-1}(A'_s y - (A'_s - A_s) y)$ gives
+$\|y\|_\infty \le C_{\mathrm{inv}}(M + \delta U \|y\|_\infty) \le C_{\mathrm{inv}} M + \frac{1}{2}
+\|y\|_\infty$, so $\|y\|_\infty \le Y = 2 C_{\mathrm{inv}} M$. Choosing additionally
+$\delta \le M / (2 U^{3/2} Y)$ gives $\|A_s y\|_2 \le \|A'_s y\|_2 + U^{3/2} \delta Y \le 2 M$, and
+choosing $\delta \le \eta / (2 (1 + U! \cdot U (2 M)^{U - 1}) U Y)$ bounds the Leibniz difference
+$|\det[v^{(0)}, \dots, v^{(U - 1)}] - \det[w^{(0)}, \dots, w^{(U - 1)}]|$ by $\eta$.
+\end{proof}
+
+\begin{proposition}[Master all-dimension cascade theorem]\label{prop:master-cascade}
+Let $U \ge 2$, let $B_{0, s} \in M_U(\mathbb{Z})$ have $\det B_{0, s} = \Delta_{0, s} \ge 1$ for
+$1 \le s < U$, let $\varepsilon_0 > 0$, and let $P(j, c, M)$ be any predicate such that for every
+$j \in \mathbb{N}$, $c > 0$, and $M_{\mathrm{prev}} \in \mathbb{R}$ there exists
+$M \ge \max(\sqrt{U}, M_{\mathrm{prev}} + 1)$ satisfying $P(j, c, M)$. Then there exist
+$A_0, \dots, A_{U - 1} \in \mathrm{SL}(U, \mathbb{R})$ with $A_0 = I_U$ and sequences
+$N_j \ge \sqrt{U}$, $c_j > 0$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item $|(A_s - \Delta_{0, s}^{-1 / U} B_{0, s})_{i, c}| \le \varepsilon_0$ for all $1 \le s < U$
+  and $0 \le i, c < U$;
+\item $|\det[v^{(0)}, \dots, v^{(U - 1)}]| > 0$ for all nonzero $v^{(s)} \in A_s(\mathbb{Z}^U)$;
+\item for all $j \ge 0$, $N_{j+1} \ge N_j + 1$, $P(j, c_j, N_j)$ holds, and
+  $D_A(N_j, \dots, N_j) \ge c_j N_j^{-(U - 1)^2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Construct states $(B_j, \Delta_j, M_{\mathrm{prev}, j}, \tau_j)$ recursively from
+$(B_0, \Delta_0, 0, \varepsilon_0)$ with $\tau_j > 0$, writing $A^{(j)}_0 = I_U$ and
+$A^{(j)}_s = \Delta_{j, s}^{-1 / U} B_{j, s}$ ($s \ge 1$). At step $j$, put
+$\beta_j = \tau_j / 2$, $S_j = 1 + \sum_{s, r, c} |(A^{(j)}_s)_{r, c}|$,
+$K_j = \max(2 U \cdot 6^U, \lceil 3 S_j / \beta_j \rceil + 1)$ (so $(3 / K_j) S_j \le \beta_j$),
+and $c_j = \frac{1}{2}\, 2^{-(U - 1)^2} c_{\mathrm{stage}}(U, K_j, \Delta_j) > 0$. Pick
+$N_j \ge \max(\sqrt{U}, M_{\mathrm{prev}, j} + 1)$ with $P(j, c_j, N_j)$, apply
+Proposition~\ref{prop:stage} at doubled scale $2 N_j$ to obtain $(B_{j+1}, \Delta_{j+1})$ with
+$\max_{s, i, c} |(A^{(j+1)}_s - A^{(j)}_s)_{i, c}| \le \beta_j$ and stage lower bound
+$2 c_j N_j^{-(U - 1)^2}$ on $\overline{B}(0, 2 N_j)$, apply Lemma~\ref{lem:leibniz} to
+$A^{(j+1)}$ at radius $N_j$ and tolerance $\eta_j = c_j N_j^{-(U - 1)^2}$ to obtain
+$\delta_j \in (0, 1)$, and set $M_{\mathrm{prev}, j+1} = N_j$ and
+$\tau_{j+1} = \min(\beta_j, \delta_j) \le \tau_j / 2$.
+
+Telescoping gives $|(A^{(j + k)}_s - A^{(j)}_s)_{i, c}| \le \tau_j - \tau_{j + k}$ for all
+$j, k \ge 0$ with $0 < \tau_j \le 2^{-j} \varepsilon_0 \to 0$, so $A^{(j)}_s$ converges entrywise
+to $A_s \in \mathrm{SL}(U, \mathbb{R})$ (with $A_0 = I_U$) satisfying
+$|(A_s - A^{(j)}_s)_{i, c}| \le \tau_j$ for all $j \ge 0$. Taking $j = 0$ gives (1). Applying
+Lemma~\ref{lem:leibniz} to $|(A_s - A^{(j+1)}_s)_{i, c}| \le \tau_{j+1} \le \delta_j$ yields
+$|\det[v^{(0)}, \dots, v^{(U - 1)}]| \ge 2 \eta_j - \eta_j = c_j N_j^{-(U - 1)^2}$ for all nonzero
+$v^{(s)} \in A_s(\mathbb{Z}^U) \cap \overline{B}(0, N_j)$; since $l_1(A_s) \le \sqrt{U} \le N_j$,
+this gives (3), and choosing $j \ge \lceil \sum_s \|v^{(s)}\|_2 \rceil$ gives (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Theorem~\ref{thm:multiuser}(3)]
+Taking $P(j, c, M)$ to be $|g(M)| < c$ (cofinal since $g(M) \to 0$) in
+Proposition~\ref{prop:master-cascade} yields
+$D_A(N_j, \dots, N_j) \ge c_j N_j^{-(U - 1)^2} > g(N_j) N_j^{-(U - 1)^2}$, proving both
+Theorem~\ref{thm:multiuser}(3) for every $U \ge 2$ and the gauge assertion of
+Theorem~\ref{thm:main}(1) at $U = 2$. If a positive universal upper bound $f$ satisfied
+$N f(N, N) \to 0$, applying Proposition~\ref{prop:master-cascade} at $U = 2$, $B_0 = I_2$ with
+$P(j, c, M) : (j + 1) M f(M, M) < c$ would yield $A \in \mathrm{SL}(2, \mathbb{R})$ obeying
+$D_{\mathbb{Z}^2, A}(N_j, N_j) > (j + 1) f(N_j, N_j)$, contradicting
+$D_{\mathbb{Z}^2, A}(N_j, N_j) \le K f(N_j, N_j)$ at $j = \max(\lceil K \rceil, \lceil N_0
+\rceil)$.
+
+For Theorem~\ref{thm:main}(2), if $\max(N_1, N_2) f(N_1, N_2) \ge c > 0$ for all $N_1, N_2 \ge N_0$,
+then for $N_1, N_2 \ge \max(N_0, 2)$ Theorem~\ref{thm:constants}(1) and $\sqrt{M^2 - 1} \ge M / 2$
+($M = \max(N_1, N_2)$) give $D_{B_1, B_2}(N_1, N_2) \le 2 (4/3)^{1/4} M^{-1} \le
+(2 (4/3)^{1/4} / c) f(N_1, N_2)$. Conversely, if no such $(c, N_0)$ exists, the predicate asserting
+existence of $N_1, N_2 \ge j + 2$ with $M = \max(N_1, N_2)$ and $M f(N_1, N_2) < c / (j + 1)$ is
+cofinal, and Proposition~\ref{prop:master-cascade} at $U = 2$ plus antitonicity produces $A$ with
+$D_{\mathbb{Z}^2, A}(N_1, N_2) \ge D_{\mathbb{Z}^2, A}(N_j, N_j) > (j + 1) f(N_1, N_2)$, a
+contradiction. Equivalence with $(N_1 + N_2) f(N_1, N_2) \ge c'$ is immediate from
+$\max(N_1, N_2) \le N_1 + N_2 \le 2 \max(N_1, N_2)$.
+
+For Theorem~\ref{thm:main}(3), testing $(t, R)$, $(R, t)$, and $(t, t)$ as $t \to \infty$ forces
+$\alpha \le 1$, $\beta \le 1$, and $\alpha + \beta \le 1$ whenever $N_1^{-\alpha} N_2^{-\beta}$ is
+universal; conversely, for $1 \le N_1 \le N_2$ (and symmetrically for $1 \le N_2 \le N_1$),
+$\max(N_1, N_2) N_1^{-\alpha} N_2^{-\beta} = N_1^{-\alpha} N_2^{1 - \beta} \ge
+N_1^{1 - \alpha - \beta} \ge 1$. Testing $N_1 = N_2 = t$ similarly rules out
+$(\max(N_1, N_2)\, \omega(\min(N_1, N_2)))^{-1}$ whenever $\omega(t) \to +\infty$.
+\end{proof}
+
+\section{Baire-residual giant oscillation in
+\texorpdfstring{$\mathrm{SL}(2, \mathbb{R})$}{SL(2, R)}}\label{sec:baire}
+
+\begin{proof}[Proof of Theorem~\ref{thm:baire}]
+Since $\det : M_2(\mathbb{R}) \to \mathbb{R}$ is continuous, $\mathrm{SL}(2, \mathbb{R}) =
+\det^{-1}(\{1\})$ is closed in the complete metric space $M_2(\mathbb{R})$, hence is a Baire space.
+
+\emph{Step 1: Density of rational-projective points.} Given $A \in \mathrm{SL}(2, \mathbb{R})$ and
+$\varepsilon > 0$, after an upper-triangular shear of size $< \varepsilon / 2$ if $A_{0, 0} = 0$
+(using $A_{1, 0} \neq 0$), we obtain $A' \in \mathrm{SL}(2, \mathbb{R})$ with $A'_{0, 0} \neq 0$.
+Approximating $A'_{0, 0}, A'_{0, 1}, A'_{1, 0}$ by $q_x, q_y, q_z \in \mathbb{Q}$ ($q_x \neq 0$)
+and setting $q_w = (1 + q_y q_z) / q_x \in \mathbb{Q}$ gives $q_x q_w - q_y q_z = 1$; clearing the
+product $q \ge 1$ of denominators yields $B \in M_2(\mathbb{Z})$ with $\det B = q^2$ and
+$\max_{i, j} |(q^{-1} B - A)_{i, j}| < \varepsilon$.
+
+\emph{Step 2: Strict lower semicontinuity of $A \mapsto D_{\mathbb{Z}^2, A}(N, N)$.} Suppose
+$D_{\mathbb{Z}^2, A_0}(N, N) > t$ with $N \ge \sqrt{2}$, and put
+$M_0 = \sum_{i, j} |(A_0)_{i, j}| + 2$. Whenever $A \in \mathrm{SL}(2, \mathbb{R})$ satisfies
+$\max_{i, j} |(A - A_0)_{i, j}| < 1$ and $y \in \mathbb{Z}^2 \setminus \{0\}$ satisfies
+$\|A y\|_2 \le N$, Cramer's rule gives $|y_i| \le 2 M_0 N$, confining $y$ to a fixed finite subset
+$\mathcal{F}_2 \subset \mathbb{Z}^2 \setminus \{0\}$ while $u \in \mathbb{Z}^2 \setminus \{0\}$
+with $\|u\|_2 \le N$ lies in a fixed finite subset $\mathcal{F}_1$. Intersecting the finitely many
+open sets $\{A : \|A y\|_2^2 > N^2 \text{ or } |\det(u, A y)| > t\}$ over
+$(u, y) \in \mathcal{F}_1 \times \mathcal{F}_2$ with $\{\max_{i, j} |(A - A_0)_{i, j}| < 1\}$ shows
+that $\{A \in \mathrm{SL}(2, \mathbb{R}) : D_{\mathbb{Z}^2, A}(N, N) > t\}$ is open.
+
+\emph{Step 3: Countable intersection of open dense sets.} Define three families of open dense
+subsets of $\mathrm{SL}(2, \mathbb{R})$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item For $(u, y) \in (\mathbb{Z}^2 \setminus \{0\})^2$, the set
+  $G^{\mathrm{NVD}}_{u, y} = \{A \in \mathrm{SL}(2, \mathbb{R}) : |\det(u, A y)| > 0\}$ is open and
+  dense by Step~1 and Theorem~\ref{thm:main}(1) applied around each $q^{-1} B$ ($\Delta_0 = q^2$).
+\item For any gauge $g_1(N) \to 0$ and $m \in \mathbb{N}$, the union
+  \[
+  G^{\mathrm{high}}_{g_1, m} = \bigcup_{N \ge \max(\sqrt{2}, m)}
+    \bigl\{A \in \mathrm{SL}(2, \mathbb{R}) : D_{\mathbb{Z}^2, A}(N, N) > g_1(N) / N\bigr\}
+  \]
+  is open by Step~2 and dense by Step~1 and Theorem~\ref{thm:main}(1).
+\item For any $\Psi_1 > 0$ on $(0, \infty)$ and $m \in \mathbb{N}$, the open union
+  \[
+  G^{\mathrm{low}}_{\Psi_1, m}
+    = \bigcup_{N' \ge \max(2, m)}\; \bigcup_{0 < \|u\|_2 \le N'}\;
+      \bigcup_{y \in \mathbb{Z}^2 \setminus \{0\}}
+      \bigl\{A : \|A y\|_2^2 < (N')^2 \text{ and } |\det(u, A y)| < \Psi_1(N')\bigr\}
+  \]
+  (with $u \in \mathbb{Z}^2$) contains every rational point $Q = q^{-1} B$ ($\det B = q^2$, taking
+  $u = (B_{0, 0}, B_{1, 0})$, $y = (q, 0)$ so $Q y = u$, and $N' = \max(2, m, \|u\|_2 + 1)$), hence
+  is open and dense by Step~1.
+\end{itemize}
+Intersecting $G^{\mathrm{NVD}}_{u, y}$, $G^{\mathrm{high}}_{g, m}$, $G^{\mathrm{low}}_{\Psi, m}$,
+$G^{\mathrm{high}}_{g^{(k)}, m}$, and $G^{\mathrm{low}}_{\Psi^{(k)}, m}$ over all
+$(u, y) \in (\mathbb{Z}^2 \setminus \{0\})^2$ and $k, m \in \mathbb{N}$, where
+$g^{(k)}(N) = N^{-1 / (k + 1)}$ and $\Psi^{(k)}(N') = (N')^{-(k + 1)}$, yields a residual (hence
+dense) subset of $\mathrm{SL}(2, \mathbb{R})$. Every $A$ in this intersection satisfies (i)--(iii)
+by greedy extraction, and combining $D_{\mathbb{Z}^2, A}(N, N) \le 4 / N$ ($N \ge 2$) with
+$g^{(k)}$ and $\Psi^{(k)}$ gives (iv).
+\end{proof}
+
+\section{Real-quadratic inverse-square law and metric rotational law}\label{sec:quadratic}
+
+\subsection{Hyperbolically twisted \texorpdfstring{$\mathbb{Q}(\sqrt{5})$}{Q(sqrt 5)}
+lattices}\label{subsec:golden}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-ae}(1)]
+Put $c = 5^{-1/4}$, $\varphi = (1 + \sqrt{5}) / 2$, $\psi = (1 - \sqrt{5}) / 2$, and $s = \sqrt{m}$
+($m \ge 2$). Both $B_{\mathrm{gold}}$ and $B_{\mathrm{gold}}^{(m)}$ have determinant
+$c^2 (\psi - \varphi) = -1$, hence unit covolume, and every $(a, b) \in \mathbb{Z}^2 \setminus
+\{(0, 0)\}$ obeys $|(a + b \varphi)(a + b \psi)| = |a^2 + a b - b^2| \ge 1$ by irrationality of
+$\sqrt{5}$. For nonzero $u = (c \alpha, c \alpha') \in B_{\mathrm{gold}}(\mathbb{Z}^2)$ and
+$v = (c s \beta, (c / s) \beta') \in B_{\mathrm{gold}}^{(m)}(\mathbb{Z}^2)$ ($\alpha, \beta \in
+\mathbb{Z}[\varphi] \setminus \{0\}$, with primes denoting Galois conjugation $\varphi
+\leftrightarrow \psi$), we have $|\det(u, v)| = |\delta| / \sqrt{5 m}$ where
+$\delta = \gamma - m \gamma'$ and $\gamma = \alpha \beta'$. Here $\delta \neq 0$ (since
+$\gamma = m \gamma'$ implies $\gamma \gamma' = m^2 \gamma \gamma'$, contradicting $m \ge 2$ and
+$\gamma \gamma' \neq 0$), so $|\delta \delta'| \ge 1$. Since
+$\|u\|_2^2 = 5^{-1/2}(\alpha^2 + (\alpha')^2)$ and
+$\|v\|_2^2 \ge (m \sqrt{5})^{-1}(\beta^2 + (\beta')^2)$, the Cauchy--Schwarz inequality gives
+\[
+|\delta'| \le m (|\alpha'| |\beta| + |\alpha| |\beta'|)
+  \le m \sqrt{(\alpha^2 + (\alpha')^2)(\beta^2 + (\beta')^2)}
+  \le m \sqrt{5 m}\, \|u\|_2 \|v\|_2,
+\]
+whence $|\det(u, v)| \ge (\sqrt{5 m}\, |\delta'|)^{-1} \ge (5 m^2 \|u\|_2 \|v\|_2)^{-1}$ and
+$D(N_1, N_2) \ge (5 m^2 N_1 N_2)^{-1}$.
+
+Now let $m = q^2$ ($q \ge 2$, $s = q$) and $N \ge 2$. For each $k \ge 0$, define
+$\alpha_k = q \varphi^{2 k + 1} - \psi^{2 k}$ and $\beta_k = q \psi^{2 k} - \varphi^{2 k + 1}$ in
+$\mathbb{Z}[\varphi]$. Using $\psi^{2 k} = \varphi^{-2 k}$ and
+$\psi^{2 k + 1} = -\varphi^{-(2 k + 1)}$, both the leading term $q^2 \varphi^{4 k + 1}$ and the
+constant cross terms cancel:
+\begin{align*}
+\alpha_k \beta'_k - q^2 \alpha'_k \beta_k
+  &= \bigl(q \varphi^{2 k + 1} - \varphi^{-2 k}\bigr)
+     \bigl(q \varphi^{2 k} + \varphi^{-(2 k + 1)}\bigr) \\
+  &\quad - q^2 \bigl(-q \varphi^{-(2 k + 1)} - \varphi^{2 k}\bigr)
+     \bigl(q \varphi^{-2 k} - \varphi^{2 k + 1}\bigr) \\
+  &= \bigl(q^2 \varphi^{4 k + 1} - \varphi^{-(4 k + 1)}\bigr)
+     - q^2 \bigl(\varphi^{4 k + 1} - q^2 \varphi^{-(4 k + 1)}\bigr)
+   = (q^4 - 1)\, \varphi^{-(4 k + 1)}.
+\end{align*}
+When $N \ge q^2 \varphi^3$, pick the largest $k \ge 0$ with $q \varphi^{2 k + 1} \le N$, so
+$N < q \varphi^{2 k + 3}$ and $\varphi^{2 k + 1} > q \varphi > q$. Then $|\alpha_k|, |\alpha'_k|,
+|q \beta_k|, |\beta'_k / q| \le q \varphi^{2 k + 1}$, so the corresponding nonzero vectors $u_k,
+v_k$ satisfy $\|u_k\|_2, \|v_k\|_2 \le q \varphi^{2 k + 1} \le N$ (as $2 / \sqrt{5} < 1$), and
+since $N^2 < q^2 \varphi^5 \varphi^{4 k + 1}$ with $\varphi^5 / \sqrt{5} < 8$,
+\[
+D(N, N) \le |\det(u_k, v_k)|
+  = \frac{q^4 - 1}{q \sqrt{5}\, \varphi^{4 k + 1}}
+  \le \frac{\varphi^5}{\sqrt{5}} \cdot \frac{q^5}{N^2}
+  \le \frac{8 q^5}{N^2}.
+\]
+When $2 \le N < q^2 \varphi^3$, Theorem~\ref{thm:constants}(1) gives
+$D(N, N) \le 4 / N \le 4 \varphi^3 q^2 / N^2 \le 20 q^2 / N^2 \le 8 q^5 / N^2$ since
+$\varphi^3 < 5$ and $q^3 \ge 8$. Taking logarithms gives
+$\lim_{N \to \infty} (-\log D(N, N) / \log N) = 2$.
+\end{proof}
+
+Table~\ref{tab:golden} records exact values of
+$D_{B_{\mathrm{gold}}, B_{\mathrm{gold}}^{(m)}}(N, N)$ and $16^2 D(16, 16)$ for
+$m \in \{2, 3, 4, 9\}$ and $N \in \{2, 4, 8, 16\}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact minimum areas $D(N, N)$ for $(B_{\mathrm{gold}}, B_{\mathrm{gold}}^{(m)})$.}
+\label{tab:golden}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $(5 m^2)^{-1}$ & $D(2, 2)$ & $D(4, 4)$ & $D(8, 8)$ & $D(16, 16)$ & $16^2 D(16, 16)$ \\
+\midrule
+$2$ & $0.05000$ & $0.316228$ & $0.046137$ & $0.032674$ & $0.018230$ & $4.6668$ \\
+$3$ & $0.02222$ & $0.380104$ & $0.136294$ & $0.021182$ & $0.007595$ & $1.9444$ \\
+$4$ & $0.01250$ & $0.243769$ & $0.183282$ & $0.060488$ & $0.001818$ & $0.4654$ \\
+$9$ & $0.00247$ & $0.122188$ & $0.092880$ & $0.029308$ & $0.024350$ & $6.2336$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lebesgue-almost-everywhere rotational law}\label{subsec:metric}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-ae}(2)]
+For nonzero $u, z \in \mathbb{Z}^2$, write $\det(u, R(\theta) z) = a \sin \theta + b \cos \theta$
+with $a = u_0 z_0 + u_1 z_1$, $b = u_0 z_1 - u_1 z_0$, and amplitude
+$r = \sqrt{a^2 + b^2} = \|u\|_2 \|z\|_2 \ge 1$. Put $s = a / r$ and $c = b / r$. If
+$\theta_1, \theta_2 \in [x, x + 1]$ both obey $|a \sin \theta_i + b \cos \theta_i| \le \eta$
+($\eta \ge 0$), setting $m = (\theta_1 + \theta_2) / 2$ and $h = (\theta_1 - \theta_2) / 2$
+($|h| \le 1/2 < \pi/4$, so $|\sin h| \le |\cos h|$) gives
+$2 |\sin h| |s \cos m - c \sin m| \le 2 \eta / r$ and
+$2 |\cos h| |s \sin m + c \cos m| \le 2 \eta / r$; squaring and adding gives
+$|\sin h| \le \sqrt{2}\, \eta / r \le 2 \eta / r$, whence $|h| / 8 \le |\sin h| \le 2 \eta / r$ and
+$|\theta_1 - \theta_2| \le 32 \eta / r$. Covering $[-T, T]$ ($T \ge 1$) by unit intervals yields
+\[
+\mathrm{vol}\bigl\{\theta \in [-T, T] : |\det(u, R(\theta) z)| \le \eta\bigr\}
+  \le \frac{128 T \eta}{\|u\|_2 \|z\|_2}.
+\]
+Taking $\eta = 0$ over all integers $T \ge 1$ and $u, z \in \mathbb{Z}^2 \setminus \{0\}$ gives
+global NVD for almost every $\theta \in \mathbb{R}$. Next, fix $\varepsilon > 0$, define dyadic
+annuli $\mathcal{A}_k = \{w \in \mathbb{Z}^2 \setminus \{0\} : \|w\|_\infty \le 2^{k+1},\;
+\|w\|_2 \ge 2^k\}$ ($k \ge 0$, $|\mathcal{A}_k| \le (2^{k+2} + 1)^2 \le 36 \cdot 2^{2 k}$), and set
+$\eta_{k, l} = 2^{-k - l} ((k + 1)(l + 1))^{-(1 + \varepsilon)}$. The sublevel sets
+$E_T(k, l) = \{\theta \in [-T, T] : \exists (u, z) \in \mathcal{A}_k \times \mathcal{A}_l,\;
+|\det(u, R(\theta) z)| \le \eta_{k, l}\}$ satisfy
+\[
+\mathrm{vol}\bigl(E_T(k, l)\bigr)
+  \le (36 \cdot 2^{2 k})(36 \cdot 2^{2 l}) \frac{128 T \eta_{k, l}}{2^k \cdot 2^l}
+  = 165888\, T\, (k + 1)^{-(1 + \varepsilon)} (l + 1)^{-(1 + \varepsilon)},
+\]
+which is summable over $(k, l) \in \mathbb{N}^2$. By the first Borel--Cantelli lemma, almost every
+$\theta \in \mathbb{R}$ has global NVD and belongs to only finitely many $E_T(k, l)$ (at
+$T = \lceil |\theta| \rceil + 1$), so there exists $c_0(\theta) \in (0, 1]$ with
+$|\det(u, R(\theta) z)| \ge c_0(\theta) \eta_{k, l}$ for all $k, l \ge 0$ and all
+$(u, z) \in \mathcal{A}_k \times \mathcal{A}_l$. For any $N_1, N_2 \ge 2$ and attaining pair
+$(u, R(\theta) z)$, setting $k = \lfloor \log \|u\|_2 / \log 2 \rfloor$ and
+$l = \lfloor \log \|z\|_2 / \log 2 \rfloor$ gives $(u, z) \in \mathcal{A}_k \times \mathcal{A}_l$,
+$2^k \le N_1$, $2^l \le N_2$, $k + 1 \le 3 \log N_1$, and $l + 1 \le 3 \log N_2$ (as
+$\log 2 \ge 2/3$), proving the bound with $c(\theta) = 9^{-(1 + \varepsilon)} c_0(\theta) > 0$.
+Specializing to $\varepsilon = 1$ and $N_1 = N_2 = N \to \infty$ gives $\limsup \le 2$.
+\end{proof}
+
+\section{Multi-user flag-Minkowski refinement and phase transition}\label{sec:multiuser}
+
+We now prove parts~(1) and (2) of Theorem~\ref{thm:multiuser} (part~(3) having been established in
+Section~\ref{subsec:cascade-limit}). Whereas Ernvall \cite{Ern12} and Ernvall, Lahtonen, Lu, and
+Vehkalahti \cite{ELLV15} obtained the exponent vector $\prod_{m=1}^{U-1} N_m^{-(U - m) / m}$ with a
+basis-dependent constant $K(\mathbf{L})$, replacing basis projections by an inductively adapted
+orthogonal-box Minkowski flag yields the explicit lattice-independent constant
+$C_U = \sqrt{U!}\, U^{\gamma_U / 2}$ across all unit-covolume real lattices and all
+$N_s \ge \sqrt{U}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiuser}(1)]
+Fix $U \ge 2$, unit-covolume bases $B_0, \dots, B_{U-1} \in M_U(\mathbb{R})$, radii
+$N_s \ge \sqrt{U}$, and a permutation $\sigma$ ordering
+$N_{\sigma(0)} \ge \dots \ge N_{\sigma(U - 1)}$. Set $\tau(k) = \sigma(U - 1 - k)$ for
+$0 \le k < U$, and define $b_0 = 1$ and
+$b_k = (N_{\tau(k)} / \sqrt{U})^{-k / (U - k)}$ for $1 \le k \le U - 1$.
+
+Construct nonzero vectors $w^{(k)} \in B_{\tau(k)}(\mathbb{Z}^U) \cap \overline{B}(0, N_{\tau(k)})$
+inductively: at $k = 0$, apply Lemma~\ref{lem:box-minkowski} with $Q = I_U$ and unit half-sides to
+get $\|w^{(0)}\|_2^2 \le U \le N_{\tau(0)}^2$. For $k \ge 1$, choose by Gram--Schmidt
+orthogonalization (with standard-basis completion) an orthogonal matrix $Q \in \mathrm{O}(U)$ such
+that $(Q^{\mathsf{T}} w^{(t)})_l = 0$ whenever $0 \le t < k \le l < U$. Set
+$a_k = N_{\tau(k)} / \sqrt{U} \ge 1$, so $0 < b_k \le 1$ and $a_k^k b_k^{U - k} = 1$.
+Lemma~\ref{lem:box-minkowski} with $k$ half-sides $a_k$ and $U - k$ half-sides $b_k$ provides
+$w^{(k)} \in B_{\tau(k)}(\mathbb{Z}^U) \setminus \{0\}$ with $\|w^{(k)}\|_2^2 \le U a_k^2 =
+N_{\tau(k)}^2$ and $\sum_{l=k}^{U-1} (Q^{\mathsf{T}} w^{(k)})_l^2 \le (U - k) b_k^2$; thus, whenever
+$w^{(0)}, \dots, w^{(k-1)}$ are linearly independent, $\mathrm{dist}(w^{(k)}, \mathrm{span}(w^{(0)},
+\dots, w^{(k-1)})) \le \sqrt{U - k}\, b_k$.
+
+Put $v^{(s)} = w^{(\tau^{-1}(s))}$ and $W = [w^{(0)}, \dots, w^{(U-1)}]$. If the columns of $W$ are
+linearly dependent, then $D_B(N) \le |\det W| = 0$. Otherwise, choosing $Q_* \in \mathrm{O}(U)$
+adapted to the flag of $W$ makes $Q_*^{\mathsf{T}} W$ upper triangular with
+$|(Q_*^{\mathsf{T}} W)_{k, k}| \le \sqrt{U - k}\, b_k$ for all $0 \le k < U$. Multiplying over $k$
+and substituting $m = U - k \in \{1, \dots, U - 1\}$ (so $\tau(k) = \sigma(m - 1)$) gives
+\[
+D_B(N) \le \prod_{k=0}^{U-1} \bigl|(Q_*^{\mathsf{T}} W)_{k, k}\bigr|
+  \le \sqrt{U!} \prod_{m=1}^{U-1} \Bigl(\frac{N_{\sigma(m - 1)}}{\sqrt{U}}\Bigr)^{-(U - m) / m}
+  = C_U \prod_{m=1}^{U-1} N_{\sigma(m - 1)}^{-(U - m) / m},
+\]
+and specializing to $N_s = N \ge \sqrt{U}$ yields $D_B(N, \dots, N) \le C_U N^{-\gamma_U}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiuser}(2)]
+Direct summation gives $\gamma_2 = 1$, $\gamma_3 = 5/2$, $\gamma_4 = 13/3$, and $\gamma_5 = 77/12$.
+For $U \ge 3$, keeping $m = 1, 2$ gives $\gamma_U \ge (U - 1) + (U - 2) / 2 > U - 1$ (whereas
+$\gamma_2 = 1$), so $0 \le N^{U - 1} D_B(N, \dots, N) \le C_U N^{-(\gamma_U - (U - 1))} \to 0$ as
+$N \to \infty$. For $U \ge 4$, keeping $m = 1, 2, 3$ gives
+$\gamma_U \ge \frac{11}{6} U - 3 > U$. Finally, for $U \ge 3$, each of the $U - 2$ summands with
+$m \neq 2$ is at most $U - 1$ while $(U - 2) / 2 < U - 1$, giving
+$\gamma_U < (U - 1)^2 < U(U - 1)$.
+\end{proof}
+
+Table~\ref{tab:hierarchy} displays the four-tier exponent hierarchy across $U = 2, \dots, 8$:
+$U = 2$ is the unique dimension where the three lower tiers coincide at
+$U - 1 = \gamma_2 = (U - 1)^2 = 1$, accounting simultaneously for the negative resolution of
+Question~98278 in the plane and the universal sub-pigeonhole decay for all $U \ge 3$. Determining
+the exact supremum diagonal decay exponent in $[\gamma_U, (U - 1)^2]$ for $U \ge 3$ (for example in
+$[5/2, 4]$ at $U = 3$) remains a natural open direction.
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-user $U$-lattice block-determinant exponent hierarchy for $U = 2, \dots, 8$.}
+\label{tab:hierarchy}
+\small
+\begin{tabular}{@{}rrlrrrrr@{}}
+\toprule
+$U$ & $U - 1$ & $\gamma_U$ & Dec.\ $\gamma_U$ & Constant $C_U$ & $(U - 1)^2$ & $U(U - 1)$ & Gain \\
+\midrule
+$2$ & $1$ & $1$ & $1.0000$ & $2.0000$ & $1$ & $2$ & $+1$ \\
+$3$ & $2$ & $5/2$ & $2.5000$ & $9.6711$ & $4$ & $6$ & $+2$ \\
+$4$ & $3$ & $13/3$ & $4.3333$ & $98.7572$ & $9$ & $12$ & $+3$ \\
+$5$ & $4$ & $77/12$ & $6.4167$ & $1914.7822$ & $16$ & $20$ & $+4$ \\
+$6$ & $5$ & $87/10$ & $8.7000$ & $65106.4758$ & $25$ & $30$ & $+5$ \\
+$7$ & $6$ & $223/20$ & $11.1500$ & $3652892.0764$ & $36$ & $42$ & $+6$ \\
+$8$ & $7$ & $481/35$ & $13.7429$ & $322313577.7218$ & $49$ & $56$ & $+7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formalization map and verification notes}\label{sec:lean}
+
+All definitions, auxiliary lemmas, and Theorems~\ref{thm:main}--\ref{thm:multiuser} are formalized
+in the standalone Lean~4 file \texttt{Mathoverflow98278.lean} (8,306 lines, with 115 declarations
+in namespace \leandecl{Mathoverflow98278}: 22 public definitions and abbreviations, 19 exported
+theorems, and 74 private declarations). The module uses solely two selective Mathlib imports,
+namely Minkowski's convex body theorem (\texttt{Mathlib.MeasureTheory.Group.GeometryOfNumbers}) and
+Bertrand's postulate (\texttt{Mathlib.NumberTheory.Bertrand}). Every exported theorem is proved
+without \texttt{sorry}, \texttt{decide}, \texttt{native\_decide}, or heartbeat overrides, and
+depends exclusively on the three standard Lean~4 axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+Two modeling features guarantee direct fidelity to \cite{Lah12}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item Unit-covolume lattices are represented by arbitrary matrices $B \in M_2(\mathbb{R})$ with
+  $|\det B| = 1$, with $D_{B_1, B_2}(N_1, N_2)$ proved invariant under unimodular basis changes in
+  $\mathrm{GL}(2, \mathbb{Z})$ and joint rotations in $\mathrm{SO}(2)$, and all counterexamples have
+  strictly positive parallelogram areas on all nonzero vector pairs so that $D(N_1, N_2) > 0$ at
+  every nontrivial scale.
+\item The negative theorem \leandecl{mathoverflow_98278} quantifies over all positive rate
+  functions $f : \mathbb{R} \to \mathbb{R} \to \mathbb{R}$ with $\lim_{N \to \infty} N f(N, N) = 0$
+  and all constants $K, N_0 > 0$, without any monotonicity or regularity hypothesis; furthermore,
+  \leandecl{isUniversalUpperBound_iff} proves equivalence of the $\max(N_1, N_2)$ and $N_1 + N_2$
+  criteria, and (at line~5073) \leandecl{isUniversalUpperBound_rpow_and_asymmetric_iff} classifies
+  every monomial and off-diagonal regime.
+\end{enumerate}
+
+Tables~\ref{tab:defs} and \ref{tab:thms} record all 22 public definitions and all 19 exported
+theorems of the module \texttt{Mathoverflow98278.lean} with their exact line numbers.
+
+\begin{table}[htbp]
+\centering
+\caption{Public definitions in \texttt{Mathoverflow98278.lean}.}
+\label{tab:defs}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Declaration & Mathematical object & Line \\
+\midrule
+\leandecl{LatticeBasis} & Basis matrix $B \in M_U(\mathbb{R})$ & 32 \\
+\leandecl{PlaneLattice} & Plane-lattice basis matrix $B \in M_2(\mathbb{R})$ & 35 \\
+\leandecl{IsUnitCovolume} & Unit-covolume predicate $|\det B| = 1$ & 38 \\
+\leandecl{latticePoints} & Lattice $B(\mathbb{Z}^U) \subset \mathbb{R}^U$ & 42 \\
+\leandecl{euclidNormSq} & Squared Euclidean norm $\|v\|_2^2$ & 46 \\
+\leandecl{inDisk} & Closed disk $v_0^2 + v_1^2 \le N^2$ in $\mathbb{R}^2$ & 50 \\
+\leandecl{inBall} & Closed ball $\|v\|_2^2 \le N^2$ in $\mathbb{R}^U$ & 54 \\
+\leandecl{shortestVector} & First successive minimum $l_1(B)$ & 58 \\
+\leandecl{parallelogramArea} & Planar area $|u_0 v_1 - u_1 v_0|$ & 62 \\
+\leandecl{minParallelogramArea} & Minimum area $D_{B_1, B_2}(N_1, N_2)$ & 67 \\
+\leandecl{IsUniversalUpperBound} & Universal two-lattice upper-bound predicate & 74 \\
+\leandecl{hermiteConst2} & Hermite constant $\gamma_2^{1/2} = (4/3)^{1/4}$ & 81 \\
+\leandecl{inscribedHeight} & Inscribed rectangle half-height $h_*(N)$ & 86 \\
+\leandecl{stdLattice} & Standard integer lattice basis $I_U$ & 90 \\
+\leandecl{rotMatrix} & Planar rotation $R(\theta) \in \mathrm{SO}(2)$ & 93 \\
+\leandecl{hexLattice} & Unit-covolume hexagonal lattice $A_2^{\mathrm{unit}}$ & 100 \\
+\leandecl{SL2Set} & Special linear group $\mathrm{SL}(2, \mathbb{R})$ & 106 \\
+\leandecl{goldenBaseLattice} & Normalized $\mathbb{Z}[\varphi]$ lattice $B_{\mathrm{gold}}$ & 111 \\
+\leandecl{goldenTwistLattice} & Twisted lattice $B_{\mathrm{gold}}^{(m)}$ & 121 \\
+\leandecl{minBlockDet} & Multi-user block determinant $D_{B_0, \dots, B_{U-1}}(N)$ & 133 \\
+\leandecl{flagExponent} & Flag-Minkowski exponent $\gamma_U$ & 139 \\
+\leandecl{flagConst} & Universal constant $C_U = \sqrt{U!}\, U^{\gamma_U / 2}$ & 143 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exported theorems in \texttt{Mathoverflow98278.lean}.}
+\label{tab:thms}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Declaration & Paper statement & Line \\
+\midrule
+\leandecl{minParallelogramArea_attained_and_invariant} & Section~\ref{subsec:attain} & 493 \\
+\leandecl{planeLattice_shortestVector_le_hermite} & Proposition~\ref{prop:hermite} & 706 \\
+\leandecl{sharp_minkowski_inscribed_upper_bound} & Theorem~\ref{thm:constants}(1) & 1023 \\
+\leandecl{gaussian_prime_rotation_exact_area} & Theorem~\ref{thm:constants}(3), Lemma~\ref{lem:thue}(2) & 1215 \\
+\leandecl{rotational_square_supremum_constant_one} & Theorem~\ref{thm:constants}(3) & 1393 \\
+\leandecl{eisenstein_prime_hexagonal_exact_area} & Theorem~\ref{thm:constants}(2), Lemma~\ref{lem:thue}(3) & 1612 \\
+\leandecl{universal_hermite_supremum_constant} & Theorem~\ref{thm:constants}(2) & 1839 \\
+\leandecl{prime_cascade_stage_lower_bound} & Proposition~\ref{prop:stage} ($U = 2$) & 4716 \\
+\leandecl{arbitrary_gauge_sub_pigeonhole_obstruction} & Theorem~\ref{thm:main}(1) (gauge form) & 4860 \\
+\leandecl{mathoverflow_98278} & Theorem~\ref{thm:main}(1) (Question~98278) & 4897 \\
+\leandecl{isUniversalUpperBound_iff} & Theorem~\ref{thm:main}(2) & 4951 \\
+\leandecl{isUniversalUpperBound_rpow_and_asymmetric_iff} & Theorem~\ref{thm:main}(3) & 5073 \\
+\leandecl{baire_residual_oscillation_in_SL2} & Theorem~\ref{thm:baire} & 5913 \\
+\leandecl{golden_quadratic_allScale_lower_bound} & Theorem~\ref{thm:quadratic-ae}(1) (all-scale) & 6023 \\
+\leandecl{golden_quadratic_square_allScale_theta_inv_sq} & Theorem~\ref{thm:quadratic-ae}(1) ($m = q^2$) & 6303 \\
+\leandecl{ae_rotation_allScale_lower_bound} & Theorem~\ref{thm:quadratic-ae}(2) & 6914 \\
+\leandecl{multiUser_flag_minkowski_upper_bound} & Theorem~\ref{thm:multiuser}(1) & 7628 \\
+\leandecl{flagExponent_phase_transition} & Theorem~\ref{thm:multiuser}(2) & 8148 \\
+\leandecl{multiUser_prime_cascade_lower_bound} & Theorem~\ref{thm:multiuser}(3) & 8265 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{12}
+
+\bibitem{BB08}
+M.~Badr and J.-C. Belfiore, \emph{Distributed space-time block codes for the MIMO Multiple Access
+Channel}, in \emph{2008 IEEE International Symposium on Information Theory}, IEEE, 2008,
+pp.~2553--2557, \url{https://doi.org/10.1109/isit.2008.4595452}.
+
+\bibitem{Cas59}
+J.~W.~S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Grundlehren der mathematischen
+Wissenschaften, vol.~99, Springer, Berlin, 1959, \url{https://doi.org/10.1007/978-3-642-62035-5}.
+
+\bibitem{Ern12}
+T.~Ernvall, \emph{Generalization of Pigeon Hole Bound}, preprint, 2012, arXiv:1201.5744,
+\url{https://arxiv.org/abs/1201.5744}.
+
+\bibitem{ELLV15}
+T.~Ernvall, J.~Lahtonen, H.-F.~F. Lu, and R.~Vehkalahti, \emph{An error event sensitive tradeoff
+between rate and coding gain in MIMO MAC}, IEEE Trans. Inform. Theory \textbf{61} (2015), no.~11,
+5931--5947, \url{https://doi.org/10.1109/TIT.2015.2479638}.
+
+\bibitem{EV12}
+T.~Ernvall and R.~Vehkalahti, \emph{Construction of MIMO MAC codes achieving the pigeon hole
+bound}, in \emph{2012 IEEE International Symposium on Information Theory Proceedings}, IEEE, 2012,
+pp.~21--25, \url{https://doi.org/10.1109/ISIT.2012.6283843}.
+
+\bibitem{Lah12}
+Jyrki Lahtonen, \emph{How small parallelograms are we guaranteed to get, when we select the two
+sides from different plane lattices?}, MathOverflow question~98278, May 29, 2012 (edited February
+26, 2018), \url{https://mathoverflow.net/questions/98278}.
+
+\bibitem{LVLHV10}
+J.~Lahtonen, R.~Vehkalahti, H.-F. Lu, C.~Hollanti, and E.~Viterbo, \emph{On the decay of the
+determinants of multiuser MIMO lattice codes}, in \emph{2010 IEEE Information Theory Workshop},
+IEEE, 2010, pp.~1--5, \url{https://doi.org/10.1109/itwksps.2010.5503178}.
+
+\bibitem{LLVH10}
+H.-F. Lu, J.~Lahtonen, R.~Vehkalahti, and C.~Hollanti, \emph{Remarks on the criteria of
+constructing MIMO-MAC DMT optimal codes}, in \emph{2010 IEEE Information Theory Workshop}, IEEE,
+2010, pp.~1--5, \url{https://doi.org/10.1109/itwksps.2010.5503180}.
+
+\bibitem{OBV07}
+F.~Oggier, J.-C. Belfiore, and E.~Viterbo, \emph{Cyclic Division Algebras: A Tool for Space-Time
+Coding}, Found. Trends Commun. Inform. Theory, vol.~4, no.~1, Now Publishers, Hanover, MA, 2007,
+\url{https://doi.org/10.1561/9781601980519}.
+
+\bibitem{Sch91}
+W.~M. Schmidt, \emph{Diophantine Approximations and Diophantine Equations}, Lecture Notes in
+Mathematics, vol.~1467, Springer, Berlin, 1991, \url{https://doi.org/10.1007/BFb0098246}.
+
+\bibitem{TVZ04}
+D.~N.~C. Tse, P.~Viswanath, and L.~Zheng, \emph{Diversity-multiplexing tradeoff in multiple-access
+channels}, IEEE Trans. Inform. Theory \textbf{50} (2004), no.~9, 1859--1874,
+\url{https://doi.org/10.1109/tit.2004.833347}.
+
+\bibitem{ZT03}
+L.~Zheng and D.~N.~C. Tse, \emph{Diversity and multiplexing: a fundamental tradeoff in
+multiple-antenna channels}, IEEE Trans. Inform. Theory \textbf{49} (2003), no.~5, 1073--1096,
+\url{https://doi.org/10.1109/tit.2003.810646}.
+
+\end{thebibliography}
+
+\end{document}

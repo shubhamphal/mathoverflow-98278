@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow98278.minParallelogramArea_attained_and_invariant",
+    "Mathoverflow98278.planeLattice_shortestVector_le_hermite",
+    "Mathoverflow98278.sharp_minkowski_inscribed_upper_bound",
+    "Mathoverflow98278.gaussian_prime_rotation_exact_area",
+    "Mathoverflow98278.rotational_square_supremum_constant_one",
+    "Mathoverflow98278.eisenstein_prime_hexagonal_exact_area",
+    "Mathoverflow98278.universal_hermite_supremum_constant",
+    "Mathoverflow98278.prime_cascade_stage_lower_bound",
+    "Mathoverflow98278.arbitrary_gauge_sub_pigeonhole_obstruction",
+    "Mathoverflow98278.mathoverflow_98278",
+    "Mathoverflow98278.isUniversalUpperBound_iff",
+    "Mathoverflow98278.isUniversalUpperBound_rpow_and_asymmetric_iff",
+    "Mathoverflow98278.baire_residual_oscillation_in_SL2",
+    "Mathoverflow98278.golden_quadratic_allScale_lower_bound",
+    "Mathoverflow98278.golden_quadratic_square_allScale_theta_inv_sq",
+    "Mathoverflow98278.ae_rotation_allScale_lower_bound",
+    "Mathoverflow98278.multiUser_flag_minkowski_upper_bound",
+    "Mathoverflow98278.flagExponent_phase_transition",
+    "Mathoverflow98278.multiUser_prime_cascade_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

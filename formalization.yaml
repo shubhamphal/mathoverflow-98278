@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Small Parallelograms with Sides from Different Plane Lattices and Multi-User Lattice Block Determinants (MathOverflow 98278)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution of MathOverflow question
+    98278 (posed by Jyrki Lahtonen on May 29, 2012), together with the companion
+    AMS LaTeX paper in paper/mathoverflow_98278.tex. For two unit-covolume plane
+    lattices Lambda_1 = B_1(Z^2) and Lambda_2 = B_2(Z^2) in R^2 and radii
+    N_1, N_2 > 0, let D_{B_1, B_2}(N_1, N_2) denote the infimum of parallelogram
+    areas |det(v_1, v_2)| over nonzero lattice vectors v_i in Lambda_i with
+    ||v_i||_2 <= N_i. We prove that no positive rate function f : R -> R -> R
+    with lim_{N -> infinity} N f(N, N) = 0 universally upper-bounds
+    D_{B_1, B_2}(N_1, N_2) up to a lattice-dependent constant K > 0 for large
+    N_1, N_2, and characterize all universal upper-bound rates by the necessary
+    and sufficient criterion max(N_1, N_2) f(N_1, N_2) >= c > 0 (equivalently
+    (N_1 + N_2) f(N_1, N_2) >= c' > 0; for N_1^{-alpha} N_2^{-beta}, iff
+    alpha <= 1, beta <= 1, and alpha + beta <= 1). We further establish the
+    sharp uniform inscribed-rectangle Minkowski-Hermite bound with exact
+    asymptotic supremum constant (4/3)^{1/4} (and 1 for rotated copies of Z^2),
+    Baire-residual oscillation between liminf = 1 and limsup = +infinity in
+    SL(2, R), a real-quadratic Q(sqrt(5)) all-scale Theta(N^{-2}) family and
+    Lebesgue-almost-everywhere rotational lower bound, and for all U >= 2 an
+    explicit lattice-independent flag-iterated Minkowski upper bound with
+    exponent -gamma_U = -sum_{m=1}^{U-1} (U - m)/m (giving a U = 2 versus U >= 3
+    sub-pigeonhole phase transition) paired with a global non-vanishing
+    determinant prime-cascade construction beating o(N^{-(U - 1)^2}).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.MG", "cs.IT"]
+  msc2020: ["11H06", "11J25", "52C05", "94B60"]
+
+sources:
+  - title: "Small Parallelograms with Sides from Different Plane Lattices and Multi-User Lattice Block Determinants"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_98278.tex"
+    relationship: "other"
+    note: "Original complete negative resolution of MathOverflow question 98278, exact characterization of universal two-lattice upper-bound rates, sharp (4/3)^{1/4} Hermite and 1 Gaussian constants, Baire-residual oscillation in SL(2, R), real-quadratic Q(sqrt(5)) all-scale Theta(N^{-2}) and Lebesgue-almost-everywhere rotational laws, explicit lattice-independent multi-user flag-Minkowski refinement with U = 2 versus U >= 3 phase transition, and all-dimension backward-Babai Vandermonde-Lagrange prime-cascade lower bound; formalized in Mathoverflow98278.lean with AMS paper paper/mathoverflow_98278.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "How small parallelograms are we guaranteed to get, when we select the two sides from different plane lattices?"
+    authors:
+      - "Jyrki Lahtonen"
+    type: "website"
+    location: "https://mathoverflow.net/questions/98278"
+    relationship: "background"
+    note: "Source MathOverflow question 98278 (asked May 29, 2012, edited February 26, 2018), asking whether there exists a positive function f(N_1, N_2) decaying strictly faster than (N_1 + N_2)^{-1} along N_1 = N_2 = N such that every pair of unit-covolume plane lattices has minimum bounded-side parallelogram area at most K f(N_1, N_2) for large N_1, N_2, with follow-up comments discussing uniform lattice-independent constants and higher-dimensional generalizations."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof over 2 selective Mathlib imports
+    (Mathlib.MeasureTheory.Group.GeometryOfNumbers and
+    Mathlib.NumberTheory.Bertrand) of all nineteen exported theorems:
+    (1) minParallelogramArea_attained_and_invariant;
+    (2) planeLattice_shortestVector_le_hermite;
+    (3) sharp_minkowski_inscribed_upper_bound;
+    (4) gaussian_prime_rotation_exact_area;
+    (5) rotational_square_supremum_constant_one;
+    (6) eisenstein_prime_hexagonal_exact_area;
+    (7) universal_hermite_supremum_constant;
+    (8) prime_cascade_stage_lower_bound;
+    (9) arbitrary_gauge_sub_pigeonhole_obstruction;
+    (10) mathoverflow_98278 (main negative resolution of Question 98278);
+    (11) isUniversalUpperBound_iff (exact bidirectional rate criterion for both
+    max(N_1, N_2) and N_1 + N_2);
+    (12) isUniversalUpperBound_rpow_and_asymmetric_iff;
+    (13) baire_residual_oscillation_in_SL2;
+    (14) golden_quadratic_allScale_lower_bound;
+    (15) golden_quadratic_square_allScale_theta_inv_sq;
+    (16) ae_rotation_allScale_lower_bound;
+    (17) multiUser_flag_minkowski_upper_bound (explicit lattice-independent
+    refinement of Ernvall 2012 and Ernvall-Lahtonen-Lu-Vehkalahti 2015);
+    (18) flagExponent_phase_transition; and
+    (19) multiUser_prime_cascade_lower_bound (all-dimension global non-vanishing
+    determinant prime-cascade bound violating o(N^{-(U - 1)^2}) for all U >= 2).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 98278 (Jyrki Lahtonen, May 2012); formalized directly over 2 selective Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the unified all-dimension backward-Babai Vandermonde-Lagrange prime-matrix cascade, the sharp inscribed Minkowski-Hermite and Gaussian/Eisenstein constant analysis, the Baire versus metric dichotomy, the real-quadratic inverse-square family, and the lattice-independent flag-Minkowski theory in Mathoverflow98278.lean together with paper/mathoverflow_98278.tex."
+
+fidelity:
+  divergences: >-
+    None. PlaneLattice, IsUnitCovolume, latticePoints, inDisk,
+    parallelogramArea, and minParallelogramArea formalize unit-covolume full-rank
+    plane lattices B(Z^2) <= R^2 (invariant under GL(2, Z) basis changes and
+    SO(2) rotations by minParallelogramArea_attained_and_invariant) and the
+    exact attained minimum area |det(v_1, v_2)| over nonzero vectors in closed
+    Euclidean disks of radii N_1 and N_2; mathoverflow_98278 refutes every
+    strictly positive rate function f : R -> R -> R with N f(N, N) -> 0 using
+    lattice pairs with globally non-vanishing parallelogram areas on all nonzero
+    vectors (avoiding degenerate intersecting lattices); and
+    isUniversalUpperBound_iff establishes exact equivalence of the max(N_1, N_2)
+    and N_1 + N_2 formulations with no monotonicity or regularity assumptions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all nineteen exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 98278, and programmatic declaration-level alignment check against paper/mathoverflow_98278.tex."
+
+alignment:
+  namespace: "Mathoverflow98278"
+  statements:
+    - source: "Section 2.1 (paper/mathoverflow_98278.tex); attainment, symmetry, antitonicity, GL(2, Z) and SO(2) invariance, and U = 2 block-determinant agreement"
+      lean: "Mathoverflow98278.minParallelogramArea_attained_and_invariant"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves attainment of minParallelogramArea for N_i >= l_1(B_i), swap symmetry, antitonicity, GL(2, Z) right-invariance, SO(2) left-invariance, and equality with minBlockDet at U = 2."
+    - source: "Proposition 2.2 (paper/mathoverflow_98278.tex); sharp two-dimensional Hermite bound on l_1(B)"
+      lean: "Mathoverflow98278.planeLattice_shortestVector_le_hermite"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves 0 < l_1(B) <= (4/3)^{1/4} < sqrt(2) with attainment for every unit-covolume plane lattice B, l_1(Z^2) = 1, and l_1(A_2^{unit}) = (4/3)^{1/4}."
+    - source: "Theorem 1.2(1) (paper/mathoverflow_98278.tex); sharp lattice-independent inscribed Minkowski-Hermite upper bound"
+      lean: "Mathoverflow98278.sharp_minkowski_inscribed_upper_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves D_{B_1, B_2}(N_1, N_2) <= min(l_1(B_2) h_*(N_1), l_1(B_1) h_*(N_2)) <= (4/3)^{1/4} h_*(max(N_1, N_2)) <= (4/3)^{1/4} (max(N_1, N_2)^2 - 1)^{-1/2} for N_1, N_2 >= sqrt(2), with N h_*(N) -> 1."
+    - source: "Theorem 1.2(3) and Lemma 3.1(2) (paper/mathoverflow_98278.tex); Gaussian-prime rotations and exact minimum area 1/sqrt(p)"
+      lean: "Mathoverflow98278.gaussian_prime_rotation_exact_area"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves infinitude of primes p = a^2 + b^2 (a, b >= 1) and D_{Z^2, R(theta_p)}(N, N) >= 1/sqrt(p) on [1, sqrt(p)), with equality on (max(sqrt(2), sqrt(p/4 + 1)), sqrt(p))."
+    - source: "Theorem 1.2(3) (paper/mathoverflow_98278.tex); sharp asymptotic supremum constant 1 on rotated square lattices"
+      lean: "Mathoverflow98278.rotational_square_supremum_constant_one"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves D_{Z^2, R(theta)}(N, N) <= h_*(N) for N >= sqrt(2) and establishes 1 as the exact asymptotic supremum of N D_{Z^2, R(theta)}(N, N)."
+    - source: "Theorem 1.2(2) and Lemma 3.1(3) (paper/mathoverflow_98278.tex); Eisenstein-prime hexagonal rotations and exact minimum area 1/sqrt(p)"
+      lean: "Mathoverflow98278.eisenstein_prime_hexagonal_exact_area"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves infinitude of primes p = a^2 + a b + b^2 (a, b >= 1) and D_{A_2^{unit}, R(theta_p) A_2^{unit}}(N, N) >= 1/sqrt(p) on [(4/3)^{1/4}, (4/3)^{1/4} sqrt(p)), with exact equality near the right endpoint."
+    - source: "Theorem 1.2(2) (paper/mathoverflow_98278.tex); sharp universal asymptotic supremum constant (4/3)^{1/4}"
+      lean: "Mathoverflow98278.universal_hermite_supremum_constant"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves that (4/3)^{1/4} is the exact asymptotic supremum of N D_{B_1, B_2}(N, N) over all unit-covolume plane lattice pairs."
+    - source: "Proposition 4.3 (U = 2 case, paper/mathoverflow_98278.tex); single-stage two-dimensional prime-cascade lower bound"
+      lean: "Mathoverflow98278.prime_cascade_stage_lower_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves for every K >= 144 and Delta >= 1 a uniform c(K, Delta) > 0 such that every B in M_2(Z) with det B = Delta and every M >= sqrt(2) admit an O(1/K)-close unimodular A' with D_{Z^2, A'}(M, M) >= c / M."
+    - source: "Theorem 1.1(1) (first part, paper/mathoverflow_98278.tex); arbitrary-gauge sub-pigeonhole obstruction near rational-projective points of SL(2, R)"
+      lean: "Mathoverflow98278.arbitrary_gauge_sub_pigeonhole_obstruction"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves for every g(N) -> 0, every B_0 in M_2(Z) with det B_0 = Delta_0 >= 1, and every eps_0 > 0 existence of an eps_0-close global-NVD A in SL(2, R) with D_{Z^2, A}(N_j, N_j) > g(N_j) / N_j along N_{j+1} >= N_j + 1."
+    - source: "Theorem 1.1(1) (second part, paper/mathoverflow_98278.tex); main negative resolution of MathOverflow question 98278"
+      lean: "Mathoverflow98278.mathoverflow_98278"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves nonexistence of any strictly positive rate function f : R -> R -> R with N f(N, N) -> 0 that universally upper-bounds D_{B_1, B_2}(N_1, N_2) for large N_1, N_2."
+    - source: "Theorem 1.1(2) (paper/mathoverflow_98278.tex); exact necessary and sufficient criterion for universal two-lattice upper bounds"
+      lean: "Mathoverflow98278.isUniversalUpperBound_iff"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves that a positive f on (0, infinity)^2 satisfies IsUniversalUpperBound f iff max(N_1, N_2) f(N_1, N_2) >= c > 0 eventually, iff (N_1 + N_2) f(N_1, N_2) >= c' > 0 eventually."
+    - source: "Theorem 1.1(3) (paper/mathoverflow_98278.tex); exact power-law polytope and off-diagonal rigidity"
+      lean: "Mathoverflow98278.isUniversalUpperBound_rpow_and_asymmetric_iff"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves IsUniversalUpperBound (N_1^{-alpha} N_2^{-beta}) iff alpha <= 1, beta <= 1, and alpha + beta <= 1, refutes (max(N_1, N_2) omega(min(N_1, N_2)))^{-1} for omega -> +infinity, and verifies 1/max(N_1, N_2) and 1/(N_1 + N_2)."
+    - source: "Theorem 1.3 (paper/mathoverflow_98278.tex); Baire-residual giant oscillation in SL(2, R)"
+      lean: "Mathoverflow98278.baire_residual_oscillation_in_SL2"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves for every g(N) -> 0 and every positive Psi that a residual dense subset of SL(2, R) has global NVD, infinitely many scales above g(N_j)/N_j, infinitely many scales below Psi(N'_j), liminf = 1, and limsup = +infinity."
+    - source: "Theorem 1.4(1) (first part, paper/mathoverflow_98278.tex); real-quadratic Q(sqrt(5)) all-scale inverse-product lower bound"
+      lean: "Mathoverflow98278.golden_quadratic_allScale_lower_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves D(N_1, N_2) >= 1 / (5 m^2 N_1 N_2) for all N_i >= l_1(B_i) and global non-vanishing parallelogram areas for (goldenBaseLattice, goldenTwistLattice m) for every m >= 2."
+    - source: "Theorem 1.4(1) (second part, paper/mathoverflow_98278.tex); two-sided all-scale Theta(N^{-2}) inverse-square law for m = q^2"
+      lean: "Mathoverflow98278.golden_quadratic_square_allScale_theta_inv_sq"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves 1 / (5 q^4 N^2) <= D(N, N) <= 8 q^5 / N^2 for every real N >= 2 and every q >= 2, and exact logarithmic decay exponent lim_{N -> infinity} (-log D(N, N) / log N) = 2."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_98278.tex); Lebesgue-almost-everywhere rotational lower bound"
+      lean: "Mathoverflow98278.ae_rotation_allScale_lower_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves for every eps > 0 and Lebesgue-almost-every theta in R global NVD and D_{Z^2, R(theta)}(N_1, N_2) >= c(theta) / (N_1 N_2 (log N_1 log N_2)^{1 + eps}) for all N_1, N_2 >= 2, giving limsup <= 2."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_98278.tex); explicit lattice-independent multi-user flag-iterated Minkowski upper bound"
+      lean: "Mathoverflow98278.multiUser_flag_minkowski_upper_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves minBlockDet B N <= C_U prod_{m=1}^{U-1} N_{sigma(m-1)}^{-(U - m)/m} with C_U = sqrt(U!) U^{gamma_U / 2} for all U >= 2, all unit-covolume B_s, and all N_s >= sqrt(U), plus diagonal C_U N^{-gamma_U}."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_98278.tex); U = 2 versus U >= 3 sub-pigeonhole phase transition of gamma_U"
+      lean: "Mathoverflow98278.flagExponent_phase_transition"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Evaluates gamma_2 = 1, gamma_3 = 5/2, gamma_4 = 13/3, gamma_5 = 77/12, proves gamma_U > U - 1 iff U >= 3 (giving N^{U - 1} D(N, ..., N) -> 0 for U >= 3), gamma_U > U for U >= 4, and gamma_U < (U - 1)^2 for U >= 3."
+    - source: "Theorem 1.5(3) (paper/mathoverflow_98278.tex); all-dimension global-NVD backward-Babai Vandermonde-Lagrange prime-cascade lower bound"
+      lean: "Mathoverflow98278.multiUser_prime_cascade_lower_bound"
+      module: "Mathoverflow98278"
+      status: "proved"
+      note: "Proves for every U >= 2 and every g(N) -> 0 existence of a global-NVD U-tuple A in SL(U, R)^U and N_{j+1} >= N_j + 1 with minBlockDet A (N_j, ..., N_j) > g(N_j) N_j^{-(U - 1)^2}, gaining N^{U - 1} over -U(U - 1)."
